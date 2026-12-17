@@ -116,12 +116,24 @@ section { padding: 4.5rem 0; }
 .site-footer a { display: inline-flex; min-height: 44px; align-items: center; }
 
 /* Legal pages */
-.legal { max-width: 46rem; padding-block: 3rem 4rem; }
+.legal { max-width: 44rem; padding-block: 3rem 4rem; }
 .legal h1 { font-size: clamp(2rem, 4vw, 2.6rem); }
 .legal h2 { font-size: 1.4rem; margin-top: 2.2rem; }
+.legal section { scroll-margin-top: 5rem; padding: 0; margin-top: 2.2rem; }
+.legal section > h2 { margin-top: 0; }
 .legal code { background: var(--card); padding: .1em .35em; border-radius: 6px; }
 .legal .meta { color: var(--muted); }
-.legal .draft { border: 1px solid var(--accent-3); border-radius: 12px; padding: .9rem 1.1rem; color: var(--accent-3); }
+.legal li { margin-bottom: .4rem; }
+.toc { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.25rem; margin-block: 1.5rem; }
+.toc h2 { font-size: 1rem; margin: 0 0 .5rem; }
+.toc ol { margin: 0; padding-left: 1.25rem; columns: 2 14rem; }
+.toc li { margin-bottom: .5rem; }
+.toc a { display: inline-flex; min-height: 32px; align-items: center; }
+.table-wrap { overflow-x: auto; margin-block: 1rem; border: 1px solid var(--line); border-radius: 12px; }
+.table-wrap table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: .95rem; }
+.table-wrap th, .table-wrap td { text-align: left; vertical-align: top; padding: .65rem .85rem; border-bottom: 1px solid var(--line); }
+.table-wrap thead th { background: var(--card); color: var(--text); }
+.table-wrap tbody tr:last-child td { border-bottom: 0; }
 html[lang="tr"] .legal > [lang="en"], html[lang="en"] .legal > [lang="tr"] { display: none; }
 
 @media (max-width: 860px) {

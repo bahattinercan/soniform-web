@@ -57,8 +57,9 @@ assets/img/shots/        player screenshots used on the page
 
 ### Before publishing
 
-- [ ] Replace the placeholder `CONTACT_EMAIL` in `assets/js/site.js`.
-- [ ] Confirm the market backend host named on the privacy page.
+- [x] `CONTACT_EMAIL` in `assets/js/site.js` matches the app's feedback address.
+- [ ] Re-check the privacy policy against the release build and the Play Data safety form (including the record-audio permission) before submission.
+- [ ] Optionally state the server-log retention period on the privacy page.
 - [ ] Add the Google Play link, canonical URL and `sitemap.xml` once the listing and domain exist.
 
 See [`AGENTS.md`](AGENTS.md) for contributor conventions.
@@ -110,8 +111,9 @@ assets/img/shots/        sayfada kullanılan oynatıcı ekran görüntüleri
 
 ### Yayından önce
 
-- [ ] `assets/js/site.js` içindeki yer tutucu `CONTACT_EMAIL` değerini değiştirin.
-- [ ] Gizlilik sayfasında adı geçen pazar arka ucu adresini doğrulayın.
+- [x] `assets/js/site.js` içindeki `CONTACT_EMAIL`, uygulamanın geri bildirim adresiyle aynıdır.
+- [ ] Göndermeden önce gizlilik politikasını yayın sürümü ve Play Data safety formuyla (ses kaydı izni dahil) karşılaştırın.
+- [ ] İsterseniz sunucu günlüklerinin saklama süresini gizlilik sayfasına yazın.
 - [ ] Liste ve alan adı hazır olunca Google Play bağlantısını, canonical URL'yi ve `sitemap.xml` dosyasını ekleyin.
 
 Katkı kuralları için [`AGENTS.md`](AGENTS.md) dosyasına bakın.

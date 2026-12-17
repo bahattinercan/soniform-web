@@ -1,5 +1,5 @@
-// Placeholder: replace with the real support address before publishing.
-const CONTACT_EMAIL = 'contact@soniform.example';
+// Same address the app's feedback channel uses (soniform-mobile lib/core/feedback/feedback_config.dart).
+const CONTACT_EMAIL = 'bahattin.ercan.job@gmail.com';
 
 const BANDS = [
   { id: 'originals', en: 'Originals', tr: 'Orijinaller', skins: [['brushed_steel', 'Brushed Steel'], ['blue_note', 'Blue Note'], ['xerox_punk', 'Xerox Punk'], ['neon_grid', 'Neon Grid'], ['wood_hifi', 'Wood Hi-Fi'], ['phosphor_crt', 'Phosphor CRT']] },
@@ -32,7 +32,7 @@ const T = {
     'f6.t': 'Ana ekran widget\'ları', 'f6.d': 'Android için Şerit ve Kart widget\'ları, aktif skininizin görünümünü ana ekrana taşır.',
     'f7.t': '9 dil', 'f7.d': 'Almanca, İngilizce, İspanyolca, Fransızca, Japonca, Korece, Portekizce (iki varyant) ve Türkçe.',
     'f8.t': 'Reklamsız, izlemesiz', 'f8.d': 'Reklam, analitik veya çökme raporlama SDK\'sı yok.',
-    'shots.player': 'Oynatıcı: Brushed Steel', 'shots.blue': 'Oynatıcı: Blue Note', 'shots.crt': 'Oynatıcı: Phosphor CRT', 'shots.picker': 'Skin seçici', 'shots.eq': 'Ekolayzır',
+    'shots.eq': 'Ekolayzır: Neon Grid', 'shots.lib': 'Kütüphane: White Cube', 'shots.xer': 'Kütüphane: Xerox Punk',
     'price.title': 'Adil fiyatlandırma', 'price.lead': 'Çalma hiçbir zaman kilitli değildir. Skinler yalnızca görünümdür.',
     'price.free': 'Ücretsiz skin', 'price.freeD': 'Orijinal altı arayüz ve Six Lights, hesap olmadan kullanılır.',
     'price.each': 'Premium skin', 'price.eachD': 'Her biri Google Play\'den tek seferlik satın alınır. Fiyatlar bölgenize göre Play\'de gösterilir.',
