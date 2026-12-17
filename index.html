@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soniform: one music player, forty interfaces</title>
+<meta name="description" content="Soniform is a multi-skin music player: one audio engine and 40 completely different interfaces. Offline, ad-free, no account needed to listen.">
+<meta property="og:title" content="Soniform: one music player, forty interfaces">
+<meta property="og:description" content="40 hand-built skins over one audio engine. Offline, ad-free, no account needed to listen.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/shots/player-brushed-steel.webp">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Soniform","applicationCategory":"MultimediaApplication","operatingSystem":"Android","description":"A multi-skin music player with 40 completely different interfaces over one audio engine."}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/img/logo.svg" alt="" width="32" height="32">Soniform</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#skins" data-i18n="nav.skins">Skins</a></li>
+        <li><a href="#features" data-i18n="nav.features">Features</a></li>
+        <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+        <li><a href="#get" data-i18n="nav.get">Get it</a></li>
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+      <button type="button" data-lang="tr" aria-pressed="false" lang="tr">TR</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow" data-i18n="hero.eyebrow">Multi-skin music player</p>
+        <h1 data-i18n="hero.title">One music player. Forty interfaces.</h1>
+        <p class="lead" data-i18n="hero.lead">Soniform is built in the spirit of Winamp: one audio engine, 40 completely different interfaces. Every skin owns its layout, typography, material and artwork, so switching skins changes the app, not just the colors.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#skins" data-i18n="hero.cta1">Browse the skins</a>
+          <a class="btn btn-ghost" href="#get" data-i18n="hero.cta2">Google Play: coming soon</a>
+        </div>
+        <ul class="stats">
+          <li><b>40</b><span data-i18n="stat.skins">skins</span></li>
+          <li><b>9</b><span data-i18n="stat.locales">languages</span></li>
+          <li><b>5</b><span data-i18n="stat.eq">band equalizer</span></li>
+          <li><b>0</b><span data-i18n="stat.ads">ads</span></li>
+        </ul>
+      </div>
+      <div class="hero-phones">
+        <img class="phone" src="assets/img/shots/player-blue-note.webp" alt="Soniform player in the Blue Note skin" width="540" height="1200" fetchpriority="high">
+        <img class="phone" src="assets/img/shots/player-brushed-steel.webp" alt="Soniform player in the Brushed Steel skin" width="540" height="1200" fetchpriority="high">
+        <img class="phone" src="assets/img/shots/player-phosphor-crt.webp" alt="Soniform player in the Phosphor CRT skin" width="540" height="1200" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section id="skins">
+    <div class="wrap">
+      <h2 data-i18n="skins.title">40 interfaces in 8 collections</h2>
+      <p class="section-intro" data-i18n="skins.lead">Each one is a complete interface with its own player, library, playlists and equalizer screen. Free skins are included; the rest are bought one at a time.</p>
+      <div id="filters" class="filters" role="group" aria-label="Filter skins"></div>
+      <ul id="gallery" class="gallery"></ul>
+      <p id="count" class="count" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="wrap">
+      <h2 data-i18n="feat.title">One engine, everything in place</h2>
+      <p class="section-intro" data-i18n="feat.lead">Whatever the skin, the same capable player runs underneath.</p>
+      <ul class="feature-grid">
+        <li class="feature"><h3 data-i18n="f1.t">Offline and login-free</h3><p data-i18n="f1.d">No account is needed to play music. Your files stay on your device and are never uploaded.</p></li>
+        <li class="feature"><h3 data-i18n="f2.t">Background playback</h3><p data-i18n="f2.d">Keep listening with the screen off, with notification and lock screen controls.</p></li>
+        <li class="feature"><h3 data-i18n="f3.t">5-band equalizer</h3><p data-i18n="f3.d">The Android equalizer with built-in and saved presets, and a sound screen designed by every skin.</p></li>
+        <li class="feature"><h3 data-i18n="f4.t">Library and playlists</h3><p data-i18n="f4.d">Search by title, artist and album, source chips, four sort orders, favorites and playlists.</p></li>
+        <li class="feature"><h3 data-i18n="f5.t">Sleep timer</h3><p data-i18n="f5.d">Fall asleep to your music and let the timer stop it for you.</p></li>
+        <li class="feature"><h3 data-i18n="f6.t">Home screen widgets</h3><p data-i18n="f6.d">Strip and Card widgets for Android carry your active skin to the home screen.</p></li>
+        <li class="feature"><h3 data-i18n="f7.t">9 languages</h3><p data-i18n="f7.d">German, English, Spanish, French, Japanese, Korean, Portuguese (two variants) and Turkish.</p></li>
+        <li class="feature"><h3 data-i18n="f8.t">Ad-free, tracking-free</h3><p data-i18n="f8.d">No advertising, analytics or crash-reporting SDKs.</p></li>
+      </ul>
+      <ul class="shots">
+        <li><figure><img src="assets/img/shots/skin-picker.webp" alt="The skin picker grouped into collections" width="540" height="1200" loading="lazy"><figcaption data-i18n="shots.picker">Skin picker</figcaption></figure></li>
+        <li><figure><img src="assets/img/shots/equalizer.webp" alt="The equalizer screen" width="540" height="1200" loading="lazy"><figcaption data-i18n="shots.eq">Equalizer</figcaption></figure></li>
+        <li><figure><img src="assets/img/shots/player-brushed-steel.webp" alt="Player screen in Brushed Steel" width="540" height="1200" loading="lazy"><figcaption data-i18n="shots.player">Player: Brushed Steel</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2 data-i18n="price.title">Fair pricing</h2>
+      <p class="section-intro" data-i18n="price.lead">Playback is never locked. Skins only change how the app looks.</p>
+      <div class="tiers">
+        <div class="tier"><span class="big">7</span><h3 data-i18n="price.free">Free skins</h3><p data-i18n="price.freeD">The six original interfaces and Six Lights work without an account.</p></div>
+        <div class="tier"><span class="big">33</span><h3 data-i18n="price.each">Premium skins</h3><p data-i18n="price.eachD">Each is a one-time purchase through Google Play. Play shows prices for your region.</p></div>
+        <div class="tier"><span class="big">1</span><h3 data-i18n="price.sign">Sign-in only to buy</h3><p data-i18n="price.signD">Google sign-in is used only for purchases. Google Play verifies the payment.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <h2 data-i18n="faq.title">Frequently asked questions</h2>
+      <details><summary data-i18n="q1">Do I need an account to play music?</summary><p data-i18n="a1">No. Playback, the library and the free skins need no sign-in and work offline. Signing in is only for buying skins.</p></details>
+      <details><summary data-i18n="q2">Is my music uploaded?</summary><p data-i18n="a2">No. Soniform does not send your music, library, playlists or file paths to Soniform servers.</p></details>
+      <details><summary data-i18n="q3">Which platforms are supported?</summary><p data-i18n="a3">The first release is Android through Google Play. There is no iOS announcement yet.</p></details>
+      <details><summary data-i18n="q4">Can I restore purchases on a new device?</summary><p data-i18n="a4">Yes. Use the restore action in the app with the same Google account.</p></details>
+      <details><summary data-i18n="q5">How do I delete my account and data?</summary><p data-i18n="a5">You can delete it from the account screen in the app. See the account deletion page for details.</p></details>
+    </div>
+  </section>
+
+  <section id="get" class="get">
+    <div class="wrap">
+      <h2 data-i18n="get.title">Coming soon to Google Play</h2>
+      <p class="section-intro" style="margin-inline:auto" data-i18n="get.lead">Soniform will be released for Android through Google Play.</p>
+      <div class="cta"><span class="btn btn-primary" role="link" aria-disabled="true" data-i18n="get.btn">Google Play: coming soon</span></div>
+      <p class="note" data-i18n="get.note">The store link will appear here when the listing is live.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span data-i18n="foot.copy">© 2026 Soniform</span>
+    <ul>
+      <li><a href="privacy/" data-i18n="foot.privacy">Privacy policy</a></li>
+      <li><a href="account-deletion/" data-i18n="foot.delete">Account and data deletion</a></li>
+      <li><a data-contact href="#">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
