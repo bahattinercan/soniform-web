@@ -59,6 +59,7 @@ assets/img/shots/        player screenshots used on the page
 
 - [x] `CONTACT_EMAIL` in `assets/js/site.js` matches the app's feedback address.
 - [ ] Re-check the privacy policy against the release build and the Play Data safety form (including the record-audio permission) before submission.
+- [x] The deletion page and the privacy rights list describe the in-app Download my data action (`GET /v1/me/export`) and the automatic Google re-authentication on delete. Re-check both when the account screen or `/v1/me/*` routes change.
 - [ ] Optionally state the server-log retention period on the privacy page.
 - [ ] Add the Google Play link, canonical URL and `sitemap.xml` once the listing and domain exist.
 
@@ -113,6 +114,7 @@ assets/img/shots/        sayfada kullanılan oynatıcı ekran görüntüleri
 
 - [x] `assets/js/site.js` içindeki `CONTACT_EMAIL`, uygulamanın geri bildirim adresiyle aynıdır.
 - [ ] Göndermeden önce gizlilik politikasını yayın sürümü ve Play Data safety formuyla (ses kaydı izni dahil) karşılaştırın.
+- [x] Silme sayfası ve gizlilik sayfasındaki haklar listesi, uygulama içi Verilerimi indir eylemini (`GET /v1/me/export`) ve silmede otomatik Google yeniden girişini anlatır. Hesap ekranı veya `/v1/me/*` yolları değişince ikisini de yeniden kontrol edin.
 - [ ] İsterseniz sunucu günlüklerinin saklama süresini gizlilik sayfasına yazın.
 - [ ] Liste ve alan adı hazır olunca Google Play bağlantısını, canonical URL'yi ve `sitemap.xml` dosyasını ekleyin.
 
