@@ -14,13 +14,13 @@
 
 ## English
 
-The public website for **Soniform**, a multi-skin music player with one audio engine and 40 completely different interfaces. The app lives in [`soniform-mobile`](https://github.com/bahattinercan/soniform-mobile); its market API lives in [`soniform-backend`](https://github.com/bahattinercan/soniform-backend).
+The public website for **Soniform**, a multi-skin music player with one audio engine and 38 completely different interfaces. The app lives in [`soniform-mobile`](https://github.com/bahattinercan/soniform-mobile); its market API lives in [`soniform-backend`](https://github.com/bahattinercan/soniform-backend).
 
 ### Pages
 
 | Path | Purpose |
 |---|---|
-| `/` | Landing page: hero, 40-skin gallery filtered by collection and free/premium, features, pricing tiers, FAQ, Google Play "coming soon" |
+| `/` | Landing page: hero, 38-skin gallery filtered by collection and free/premium, features, pricing tiers, FAQ, Google Play "coming soon" |
 | `/privacy/` | Privacy policy (required for the Google Play listing) |
 | `/account-deletion/` | How to delete an account and export data (required by Google Play) |
 
@@ -69,13 +69,13 @@ See [`AGENTS.md`](AGENTS.md) for contributor conventions.
 
 ## Türkçe
 
-**Soniform**'un herkese açık web sitesi. Soniform, tek ses motoru üzerine kurulu 40 tamamen farklı arayüze sahip çok skinli bir müzik çalardır. Uygulama [`soniform-mobile`](https://github.com/bahattinercan/soniform-mobile), pazar API'si [`soniform-backend`](https://github.com/bahattinercan/soniform-backend) reposundadır.
+**Soniform**'un herkese açık web sitesi. Soniform, tek ses motoru üzerine kurulu 38 tamamen farklı arayüze sahip çok skinli bir müzik çalardır. Uygulama [`soniform-mobile`](https://github.com/bahattinercan/soniform-mobile), pazar API'si [`soniform-backend`](https://github.com/bahattinercan/soniform-backend) reposundadır.
 
 ### Sayfalar
 
 | Yol | Amaç |
 |---|---|
-| `/` | Tanıtım sayfası: hero, koleksiyon ve ücretsiz/premium filtreli 40 skinlik galeri, özellikler, fiyat kademeleri, SSS, Google Play "yakında" |
+| `/` | Tanıtım sayfası: hero, koleksiyon ve ücretsiz/premium filtreli 38 skinlik galeri, özellikler, fiyat kademeleri, SSS, Google Play "yakında" |
 | `/privacy/` | Gizlilik politikası (Google Play kaydı için gerekli) |
 | `/account-deletion/` | Hesap silme ve veri dışa aktarma adımları (Google Play için gerekli) |
 
