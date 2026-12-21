@@ -16,6 +16,8 @@
 
 The public website for **Soniform**, a multi-skin music player with one audio engine and 38 completely different interfaces. The app lives in [`soniform-mobile`](https://github.com/bahattinercan/soniform-mobile); its market API lives in [`soniform-backend`](https://github.com/bahattinercan/soniform-backend).
 
+The site is published at <https://soniform.com.tr/> on GitHub Pages.
+
 ### Pages
 
 | Path | Purpose |
@@ -61,7 +63,8 @@ assets/img/shots/        player screenshots used on the page
 - [ ] Re-check the privacy policy against the release build and the Play Data safety form (including the record-audio permission) before submission.
 - [x] The deletion page and the privacy rights list describe the in-app Download my data action (`GET /v1/me/export`) and the automatic Google re-authentication on delete. Re-check both when the account screen or `/v1/me/*` routes change.
 - [ ] Optionally state the server-log retention period on the privacy page.
-- [ ] Add the Google Play link, canonical URL and `sitemap.xml` once the listing and domain exist.
+- [x] Canonical URLs, `sitemap.xml`, the sitemap line in `robots.txt` and `CNAME` are set for <https://soniform.com.tr/>.
+- [ ] Add the Google Play link once the listing is live.
 
 See [`AGENTS.md`](AGENTS.md) for contributor conventions.
 
@@ -70,6 +73,8 @@ See [`AGENTS.md`](AGENTS.md) for contributor conventions.
 ## Türkçe
 
 **Soniform**'un herkese açık web sitesi. Soniform, tek ses motoru üzerine kurulu 38 tamamen farklı arayüze sahip çok skinli bir müzik çalardır. Uygulama [`soniform-mobile`](https://github.com/bahattinercan/soniform-mobile), pazar API'si [`soniform-backend`](https://github.com/bahattinercan/soniform-backend) reposundadır.
+
+Site <https://soniform.com.tr/> adresinde GitHub Pages üzerinde yayınlanır.
 
 ### Sayfalar
 
@@ -116,6 +121,7 @@ assets/img/shots/        sayfada kullanılan oynatıcı ekran görüntüleri
 - [ ] Göndermeden önce gizlilik politikasını yayın sürümü ve Play Data safety formuyla (ses kaydı izni dahil) karşılaştırın.
 - [x] Silme sayfası ve gizlilik sayfasındaki haklar listesi, uygulama içi Verilerimi indir eylemini (`GET /v1/me/export`) ve silmede otomatik Google yeniden girişini anlatır. Hesap ekranı veya `/v1/me/*` yolları değişince ikisini de yeniden kontrol edin.
 - [ ] İsterseniz sunucu günlüklerinin saklama süresini gizlilik sayfasına yazın.
-- [ ] Liste ve alan adı hazır olunca Google Play bağlantısını, canonical URL'yi ve `sitemap.xml` dosyasını ekleyin.
+- [x] Canonical URL'ler, `sitemap.xml`, `robots.txt` sitemap satırı ve `CNAME` <https://soniform.com.tr/> için ayarlandı.
+- [ ] Liste yayında olunca Google Play bağlantısını ekleyin.
 
 Katkı kuralları için [`AGENTS.md`](AGENTS.md) dosyasına bakın.

@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://soniform.com.tr/sitemap.xml
