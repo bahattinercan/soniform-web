@@ -1,26 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-skin="brushed_steel">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Account and data deletion | Soniform</title>
 <meta name="description" content="How to delete your Soniform account, what is kept, and how to download a copy of your data.">
 <link rel="canonical" href="https://soniform.com.tr/account-deletion/">
-<meta name="theme-color" content="#07090f">
+<meta name="theme-color" content="#f2ead8">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/rajdhani-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/skins.css">
+<!-- Render-blocking on purpose: Turkish visitors would otherwise see English text first. -->
+<script src="../assets/js/site.js" defer blocking="render"></script>
 </head>
 <body>
+<a class="skip" href="#main" data-tr="İçeriğe geç">Skip to content</a>
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="../"><img src="../assets/img/logo.svg" alt="" width="32" height="32">Soniform</a>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
-      <button type="button" data-lang="tr" aria-pressed="false" lang="tr">TR</button>
+    <a class="brand" href="../"><img src="../assets/img/logo.svg" alt="" width="36" height="36">Soniform</a>
+    <div class="lang" role="group" aria-label="Language" data-tr-label="Dil">
+      <button type="button" data-lang="en" aria-pressed="true" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="tr" aria-pressed="false" lang="tr" aria-label="Türkçe">TR</button>
     </div>
   </div>
 </header>
-<main class="wrap legal">
+<main id="main" class="wrap legal">
 <div lang="en">
 <h1>Account and data deletion</h1>
 <p class="meta">Soniform by Ercan Labs. Applies to accounts created by signing in with Google to buy skins. Last updated: 19 December 2026.</p>
@@ -76,14 +81,14 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span data-i18n="foot.copy">© 2026 Soniform</span>
+    <p><strong>Soniform</strong> <span data-tr="Yakında Google Play'de">Coming soon to Google Play</span></p>
     <ul>
-      <li><a href="../privacy/" data-i18n="foot.privacy">Privacy policy</a></li>
-      <li><a href="../account-deletion/" data-i18n="foot.delete">Account and data deletion</a></li>
+      <li><a href="../privacy/" data-tr="Gizlilik politikası">Privacy policy</a></li>
+      <li><a href="../account-deletion/" data-tr="Hesap ve veri silme">Account and data deletion</a></li>
       <li><a data-contact href="#">Contact</a></li>
     </ul>
+    <p>© 2026 Ercan Labs</p>
   </div>
 </footer>
-<script src="../assets/js/site.js"></script>
 </body>
 </html>

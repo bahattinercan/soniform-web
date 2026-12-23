@@ -1,39 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-skin="brushed_steel">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Soniform: one music player, forty interfaces</title>
-<meta name="description" content="Soniform is a multi-skin music player: one audio engine and 38 completely different interfaces. Offline, ad-free, no account needed to listen.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soniform: one music player, 47 interfaces</title>
+<meta name="description" content="Soniform is a music player with 47 hand-built skins. Each one changes the whole interface. Plays offline, has no ads and needs no account to listen.">
 <link rel="canonical" href="https://soniform.com.tr/">
-<meta property="og:title" content="Soniform: one music player, forty interfaces">
-<meta property="og:description" content="38 hand-built skins over one audio engine. Offline, ad-free, no account needed to listen.">
+<meta property="og:title" content="Soniform: one player, every form">
+<meta property="og:description" content="A music player with 47 hand-built skins. Each one changes the whole interface.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://soniform.com.tr/">
-<meta property="og:image" content="https://soniform.com.tr/assets/img/shots/player-xerox-punk.webp">
-<meta name="theme-color" content="#07090f">
+<meta property="og:image" content="https://soniform.com.tr/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2ead8">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<script>
+// Runs before first paint so a returning visitor never sees the default skin or language flash.
+(() => {
+  const fonts = { brushed_steel: ['syne', 'rajdhani-400'], xerox_punk: ['permanent-marker', 'special-elite'], neon_grid: ['orbitron', 'share-tech-mono'], cassette_kid: ['bungee', 'rajdhani-400'], match_day: ['anton', 'rajdhani-400'], phosphor_crt: ['vt323', 'share-tech-mono'] };
+  const query = new URLSearchParams(location.search);
+  const pick = (key, valid, fallback) => {
+    if (valid(query.get(key))) return query.get(key);
+    try {
+      const saved = localStorage.getItem('soniform.' + key);
+      if (valid(saved)) return saved;
+    } catch { /* storage blocked: use the fallback */ }
+    return fallback;
+  };
+  const root = document.documentElement;
+  root.dataset.skin = pick('skin', (id) => Object.hasOwn(fonts, id), 'brushed_steel');
+  root.lang = pick('lang', (id) => id === 'en' || id === 'tr', /^tr/i.test(navigator.language) ? 'tr' : 'en');
+  if (root.lang === 'tr') {
+    // Permanent Marker, Orbitron and Share Tech Mono have no Turkish letters; skins.css swaps them.
+    Object.assign(fonts, { xerox_punk: ['special-elite'], neon_grid: ['syne', 'space-mono-400'], phosphor_crt: ['vt323', 'space-mono-400'] });
+  }
+  for (const name of fonts[root.dataset.skin]) {
+    const link = document.createElement('link');
+    Object.assign(link, { rel: 'preload', as: 'font', type: 'font/woff2', crossOrigin: '', href: 'assets/fonts/' + name + '.woff2' });
+    document.head.append(link);
+  }
+})();
+</script>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/skins.css">
+<!-- Render-blocking on purpose: Turkish visitors would otherwise see English text first. -->
+<script src="assets/js/site.js" defer blocking="render"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Soniform","url":"https://soniform.com.tr/","applicationCategory":"MultimediaApplication","operatingSystem":"Android","description":"A multi-skin music player with 38 completely different interfaces over one audio engine."}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Soniform","url":"https://soniform.com.tr/","applicationCategory":"MultimediaApplication","operatingSystem":"Android","description":"A music player with 47 hand-built skins. Each one changes the whole interface."}
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-tr="İçeriğe geç">Skip to content</a>
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/img/logo.svg" alt="" width="32" height="32">Soniform</a>
-    <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="./"><img src="assets/img/logo.svg" alt="" width="36" height="36">Soniform</a>
+    <nav class="site-nav" aria-label="Main" data-tr-label="Ana menü">
       <ul>
-        <li><a href="#skins" data-i18n="nav.skins">Skins</a></li>
-        <li><a href="#features" data-i18n="nav.features">Features</a></li>
-        <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
-        <li><a href="#get" data-i18n="nav.get">Get it</a></li>
+        <li><a href="#skins" data-tr="Skinler">Skins</a></li>
+        <li><a href="#features" data-tr="Özellikler">Features</a></li>
+        <li><a href="#desktop" data-tr="Masaüstü">Desktop</a></li>
+        <li><a href="#faq" data-tr="SSS">FAQ</a></li>
       </ul>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
-      <button type="button" data-lang="tr" aria-pressed="false" lang="tr">TR</button>
+    <div class="lang" role="group" aria-label="Language" data-tr-label="Dil">
+      <button type="button" data-lang="en" aria-pressed="true" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="tr" aria-pressed="false" lang="tr" aria-label="Türkçe">TR</button>
     </div>
   </div>
 </header>
@@ -41,104 +74,288 @@
 <main id="main">
   <section class="hero">
     <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow" data-i18n="hero.eyebrow">Multi-skin music player</p>
-        <h1 data-i18n="hero.title">One music player. Forty interfaces.</h1>
-        <p class="lead" data-i18n="hero.lead">Soniform is built in the spirit of Winamp: one audio engine, 38 completely different interfaces. Every skin owns its layout, typography, material and artwork, so switching skins changes the app, not just the colors.</p>
+      <div class="hero-copy">
+        <h1><span data-tr="Tek çalar,">One player.</span> <span data-tr="her formda.">Every form.</span></h1>
+        <p class="lead" data-tr="Soniform, 47 skinli bir müzik çalar. Skin değişince uygulamanın tamamı değişir. Bu sayfada altısını deneyebilirsin.">Soniform is a music player with 47 skins. Change the skin and the whole app changes. Try six of them on this page.</p>
         <div class="cta">
-          <a class="btn btn-primary" href="#skins" data-i18n="hero.cta1">Browse the skins</a>
-          <a class="btn btn-ghost" href="#get" data-i18n="hero.cta2">Google Play: coming soon</a>
+          <a class="btn" href="#skins" data-tr="Skinlere göz at">Browse the skins</a>
+          <p class="status" data-tr="Yakında Google Play'de">Coming soon to Google Play</p>
         </div>
-        <ul class="stats">
-          <li><b>38</b><span data-i18n="stat.skins">skins</span></li>
-          <li><b>9</b><span data-i18n="stat.locales">languages</span></li>
-          <li><b>5</b><span data-i18n="stat.eq">band equalizer</span></li>
-          <li><b>0</b><span data-i18n="stat.ads">ads</span></li>
-        </ul>
       </div>
-      <div class="hero-phones">
-        <img class="phone" src="assets/img/shots/player-xerox-punk.webp" alt="Soniform player in the Xerox Punk skin" width="390" height="844" fetchpriority="high">
-        <img class="phone" src="assets/img/shots/player-neon-grid.webp" alt="Soniform player in the Neon Grid skin" width="390" height="844" fetchpriority="high">
-        <img class="phone" src="assets/img/shots/player-white-cube.webp" alt="Soniform player in the White Cube skin" width="390" height="844" fetchpriority="high">
+      <div class="deck" role="group" aria-label="Skin player" data-tr-label="Skin çalar">
+        <div class="deck-now">
+          <img id="deck-cover" src="assets/img/art/brushed_steel-cover.webp" alt="" width="512" height="512" fetchpriority="high">
+          <div class="deck-title">
+            <p class="deck-label"><span data-tr="Şu anki skin">Now wearing</span> <span id="deck-count">01 / 06</span></p>
+            <p id="deck-name" lang="en">Brushed Steel</p>
+            <p id="deck-tagline" lang="en">Precision playback. Built to rack.</p>
+          </div>
+        </div>
+        <div class="viz" aria-hidden="true">
+          <div class="bars"><i style="--h:44%"></i><i style="--h:40%"></i><i style="--h:82%"></i><i style="--h:56%"></i><i style="--h:62%"></i><i style="--h:76%"></i><i style="--h:52%"></i><i style="--h:16%"></i><i style="--h:34%"></i><i style="--h:50%"></i><i style="--h:47%"></i><i style="--h:42%"></i><i style="--h:38%"></i><i style="--h:58%"></i><i style="--h:35%"></i><i style="--h:26%"></i><i style="--h:38%"></i><i style="--h:22%"></i><i style="--h:45%"></i><i style="--h:32%"></i><i style="--h:46%"></i><i style="--h:30%"></i><i style="--h:20%"></i><i style="--h:16%"></i><i style="--h:24%"></i><i style="--h:22%"></i><i style="--h:24%"></i><i style="--h:34%"></i><i style="--h:38%"></i><i style="--h:18%"></i></div>
+          <svg class="scope" viewBox="0 0 600 120" preserveAspectRatio="none"><path d="M0 72C30 60 45 20 75 20S120 100 150 100 195 34 225 34 270 88 300 88 345 12 375 12 420 104 450 104 495 46 525 46 575 62 600 58"/><path d="M0 60C40 52 60 40 100 44S170 74 210 70 280 40 320 46 400 80 440 74 540 48 600 54"/></svg>
+          <div class="reels"><i></i><b></b><i></i></div>
+        </div>
+        <div class="controls">
+          <button type="button" id="prev" aria-label="Previous skin" data-tr-label="Önceki skin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2.5v12H6zM19 6v12l-9-6z"/></svg></button>
+          <button type="button" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6v12l9-6zM15.5 6H18v12h-2.5z"/></svg><span data-tr="Sonraki skin">Next skin</span></button>
+        </div>
+        <ol class="queue" aria-label="Skins on this page" data-tr-label="Bu sayfadaki skinler">
+          <li><button type="button" data-skin-id="brushed_steel" data-tagline="Precision playback. Built to rack." aria-pressed="true"><span class="num" aria-hidden="true">01</span><span class="q-name" lang="en">Brushed Steel</span></button></li>
+          <li><button type="button" data-skin-id="xerox_punk" data-tagline="Cut it up. Tape it down. Turn it loud." aria-pressed="false"><span class="num" aria-hidden="true">02</span><span class="q-name" lang="en">Xerox Punk</span></button></li>
+          <li><button type="button" data-skin-id="neon_grid" data-tagline="Signal locked to the horizon" aria-pressed="false"><span class="num" aria-hidden="true">03</span><span class="q-name" lang="en">Neon Grid</span></button></li>
+          <li><button type="button" data-skin-id="cassette_kid" data-tagline="Side A, dubbed twice" aria-pressed="false"><span class="num" aria-hidden="true">04</span><span class="q-name" lang="en">Cassette Kid</span></button></li>
+          <li><button type="button" data-skin-id="match_day" data-tagline="Ninety minutes under the floodlights" aria-pressed="false"><span class="num" aria-hidden="true">05</span><span class="q-name" lang="en">Match Day</span></button></li>
+          <li><button type="button" data-skin-id="phosphor_crt" data-tagline="An oscilloscope lab on phosphor glass" aria-pressed="false"><span class="num" aria-hidden="true">06</span><span class="q-name" lang="en">Phosphor CRT</span></button></li>
+        </ol>
+        <p id="announce" class="visually-hidden" role="status"></p>
       </div>
     </div>
   </section>
 
   <section id="skins">
     <div class="wrap">
-      <h2 data-i18n="skins.title">38 interfaces in 8 collections</h2>
-      <p class="section-intro" data-i18n="skins.lead">Each one is a complete interface with its own player, library, playlists and equalizer screen. Free skins are included; the rest are bought one at a time.</p>
-      <div id="filters" class="filters" role="group" aria-label="Filter skins"></div>
-      <ul id="gallery" class="gallery"></ul>
-      <p id="count" class="count" aria-live="polite"></p>
+      <div class="section-head">
+        <h2><span data-count="skins">47</span> <span data-tr="skin,">skins,</span> <span data-count="collections">9</span> <span data-tr="koleksiyon">collections</span></h2>
+        <p data-tr="Aşağıdakiler uygulamanın gerçek ekranları. Hepsi aynı şarkıyı çalıyor.">These are real screens from the app. They are all playing the same song.</p>
+      </div>
+      <div class="filters" id="filters" hidden>
+        <div class="chips" role="group" aria-label="Price" data-tr-label="Fiyat">
+          <button type="button" data-filter="all" aria-pressed="true" data-tr="Tümü">All</button>
+          <button type="button" data-filter="free" aria-pressed="false" data-tr="Ücretsiz">Free</button>
+          <button type="button" data-filter="premium" aria-pressed="false">Premium</button>
+        </div>
+        <label><span data-tr="Koleksiyon">Collection</span>
+          <select id="band-filter">
+            <option value="all" data-tr="Tüm koleksiyonlar">All collections</option>
+            <option value="originals" data-tr="Orijinaller">Originals</option>
+            <option value="print" data-tr="Baskı ve Kağıt">Print &amp; Paper</option>
+            <option value="hardware" data-tr="Donanım">Hardware</option>
+            <option value="screens" data-tr="Ekranlar ve Sistemler">Screens &amp; Systems</option>
+            <option value="signs" data-tr="Tabelalar ve Afişler">Signs &amp; Posters</option>
+            <option value="retro" data-tr="Eğlenceli ve Retro">Playful &amp; Retro</option>
+            <option value="sports" data-tr="Spor">Sports</option>
+            <option value="material" data-tr="Malzeme ve Mono">Material &amp; Mono</option>
+            <option value="lights" data-tr="Six Lights">Six Lights</option>
+          </select>
+        </label>
+        <p id="count" role="status"></p>
+      </div>
+<!-- skins:start -->
+<section class="band" data-band="originals" aria-labelledby="band-originals">
+  <div class="band-head"><h3 id="band-originals" data-tr="Orijinaller">Originals</h3><p data-tr="Uygulamayla gelen altı arayüz.">The six interfaces the app shipped with.</p></div>
+  <ul class="cards">
+    <li class="card" data-access="free"><img src="assets/img/screens/brushed_steel.webp" alt="Brushed Steel player screen" data-tr-alt="Brushed Steel çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Brushed Steel</h4><p class="tagline" lang="en">Precision playback. Built to rack.</p><p class="access" data-tr="Ücretsiz">Free</p><button type="button" class="wear" data-wear="brushed_steel" data-tr="Bu sayfada dene">Try it on this page</button></li>
+    <li class="card" data-access="free"><img src="assets/img/screens/blue_note.webp" alt="Blue Note player screen" data-tr-alt="Blue Note çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Blue Note</h4><p class="tagline" lang="en">A late-night room for records</p><p class="access" data-tr="Ücretsiz">Free</p></li>
+    <li class="card" data-access="free"><img src="assets/img/screens/xerox_punk.webp" alt="Xerox Punk player screen" data-tr-alt="Xerox Punk çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Xerox Punk</h4><p class="tagline" lang="en">Cut it up. Tape it down. Turn it loud.</p><p class="access" data-tr="Ücretsiz">Free</p><button type="button" class="wear" data-wear="xerox_punk" data-tr="Bu sayfada dene">Try it on this page</button></li>
+    <li class="card" data-access="free"><img src="assets/img/screens/neon_grid.webp" alt="Neon Grid player screen" data-tr-alt="Neon Grid çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Neon Grid</h4><p class="tagline" lang="en">Signal locked to the horizon</p><p class="access" data-tr="Ücretsiz">Free</p><button type="button" class="wear" data-wear="neon_grid" data-tr="Bu sayfada dene">Try it on this page</button></li>
+    <li class="card" data-access="free"><img src="assets/img/screens/wood_hifi.webp" alt="Wood Hi-Fi player screen" data-tr-alt="Wood Hi-Fi çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Wood Hi-Fi</h4><p class="tagline" lang="en">A calm studio for every track</p><p class="access" data-tr="Ücretsiz">Free</p></li>
+    <li class="card" data-access="free"><img src="assets/img/screens/phosphor_crt.webp" alt="Phosphor CRT player screen" data-tr-alt="Phosphor CRT çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Phosphor CRT</h4><p class="tagline" lang="en">An oscilloscope lab on phosphor glass</p><p class="access" data-tr="Ücretsiz">Free</p><button type="button" class="wear" data-wear="phosphor_crt" data-tr="Bu sayfada dene">Try it on this page</button></li>
+  </ul>
+</section>
+<section class="band" data-band="print" aria-labelledby="band-print">
+  <div class="band-head"><h3 id="band-print" data-tr="Baskı ve Kağıt">Print &amp; Paper</h3><p data-tr="Ekran yerine mürekkep, kağıt ve baskı izleri.">Ink, paper and print marks instead of screens.</p></div>
+  <ul class="cards">
+    <li class="card" data-access="premium"><img src="assets/img/screens/broadsheet_press.webp" alt="Broadsheet Press player screen" data-tr-alt="Broadsheet Press çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Broadsheet Press</h4><p class="tagline" lang="en">Yesterday's news, today's playlist</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/bodoni_atelier.webp" alt="Bodoni Atelier player screen" data-tr-alt="Bodoni Atelier çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Bodoni Atelier</h4><p class="tagline" lang="en">Season four, side A</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/white_cube.webp" alt="White Cube player screen" data-tr-alt="White Cube çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">White Cube</h4><p class="tagline" lang="en">An exhibition of one track</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/ticket_stub.webp" alt="Admit One player screen" data-tr-alt="Admit One çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Admit One</h4><p class="tagline" lang="en">Backstage access to every track</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/polaroid_stack.webp" alt="Polaroid Stack player screen" data-tr-alt="Polaroid Stack çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Polaroid Stack</h4><p class="tagline" lang="en">Shake it, it's developing</p><p class="access" data-tr="Premium">Premium</p></li>
+  </ul>
+</section>
+<section class="band" data-band="hardware" aria-labelledby="band-hardware">
+  <div class="band-head"><h3 id="band-hardware" data-tr="Donanım">Hardware</h3><p data-tr="Teypler, kartuşlar ve düğmeler.">Physical decks, cartridges and knobs.</p></div>
+  <ul class="cards">
+    <li class="card" data-access="premium"><img src="assets/img/screens/reel_to_reel.webp" alt="Reel to Reel player screen" data-tr-alt="Reel to Reel çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Reel to Reel</h4><p class="tagline" lang="en">Tape is truth</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/cassette_kid.webp" alt="Cassette Kid player screen" data-tr-alt="Cassette Kid çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Cassette Kid</h4><p class="tagline" lang="en">Side A, dubbed twice</p><p class="access" data-tr="Premium">Premium</p><button type="button" class="wear" data-wear="cassette_kid" data-tr="Bu sayfada dene">Try it on this page</button></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/minidisc_clear.webp" alt="MiniDisc Clear player screen" data-tr-alt="MiniDisc Clear çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">MiniDisc Clear</h4><p class="tagline" lang="en">44 tracks in your pocket</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/dat_rack.webp" alt="DAT Rack player screen" data-tr-alt="DAT Rack çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">DAT Rack</h4><p class="tagline" lang="en">Nineteen inches of order</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/clock_radio.webp" alt="Clock Radio player screen" data-tr-alt="Clock Radio çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Clock Radio</h4><p class="tagline" lang="en">Wake up to side A</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/noel_radio.webp" alt="Noel player screen" data-tr-alt="Noel çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Noel</h4><p class="tagline" lang="en">Christmas Eve, lit by a string of lights</p><p class="access" data-tr="Premium">Premium</p></li>
+  </ul>
+</section>
+<section class="band" data-band="screens" aria-labelledby="band-screens">
+  <div class="band-head"><h3 id="band-screens" data-tr="Ekranlar ve Sistemler">Screens &amp; Systems</h3><p data-tr="Göstergeler, konsollar ve veri tabloları.">Instruments, consoles and data grids.</p></div>
+  <ul class="cards">
+    <li class="card" data-access="premium"><img src="assets/img/screens/tactical_hud.webp" alt="Tactical HUD player screen" data-tr-alt="Tactical HUD çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Tactical HUD</h4><p class="tagline" lang="en">Lock on, play</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/mission_control.webp" alt="Mission Control player screen" data-tr-alt="Mission Control çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Mission Control</h4><p class="tagline" lang="en">T-minus one song</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/apollo_control.webp" alt="Apollo Control player screen" data-tr-alt="Apollo Control çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Apollo Control</h4><p class="tagline" lang="en">Houston, telemetry nominal</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/git_terminal.webp" alt="Git Terminal player screen" data-tr-alt="Git Terminal çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Git Terminal</h4><p class="tagline" lang="en">One commit per track</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/dual_pane_commander.webp" alt="Dual Pane player screen" data-tr-alt="Dual Pane çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Dual Pane</h4><p class="tagline" lang="en">A listening room in two channels</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/grid_sheet.webp" alt="Grid Sheet player screen" data-tr-alt="Grid Sheet çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Grid Sheet</h4><p class="tagline" lang="en">Every cell is a note</p><p class="access" data-tr="Premium">Premium</p></li>
+  </ul>
+</section>
+<section class="band" data-band="signs" aria-labelledby="band-signs">
+  <div class="band-head"><h3 id="band-signs" data-tr="Tabelalar ve Afişler">Signs &amp; Posters</h3><p data-tr="Dev harfler ve tabela renkleri.">Type as architecture, color as signage.</p></div>
+  <ul class="cards">
+    <li class="card" data-access="premium"><img src="assets/img/screens/billboard_anton.webp" alt="Billboard player screen" data-tr-alt="Billboard çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Billboard</h4><p class="tagline" lang="en">Type is the picture</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/motel_neon.webp" alt="Motel Neon player screen" data-tr-alt="Motel Neon çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Motel Neon</h4><p class="tagline" lang="en">Vacancy: your track</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/constructivist.webp" alt="Constructivist player screen" data-tr-alt="Constructivist çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Constructivist</h4><p class="tagline" lang="en">Loud diagonals, red blocks</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/hazard_industrial.webp" alt="Hazard player screen" data-tr-alt="Hazard çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Hazard</h4><p class="tagline" lang="en">Caution: high volume</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/pop_comic.webp" alt="Pop Comic player screen" data-tr-alt="Pop Comic çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Pop Comic</h4><p class="tagline" lang="en">Wham! Side A</p><p class="access" data-tr="Premium">Premium</p></li>
+  </ul>
+</section>
+<section class="band" data-band="retro" aria-labelledby="band-retro">
+  <div class="band-head"><h3 id="band-retro" data-tr="Eğlenceli ve Retro">Playful &amp; Retro</h3><p data-tr="Jetonlu oyunlar, parlak krom, gün batımları ve sahil geceleri.">Arcades, bubble chrome, sunsets and coastal nights.</p></div>
+  <ul class="cards">
+    <li class="card" data-access="premium"><img src="assets/img/screens/arcade_cabinet.webp" alt="Arcade Cabinet player screen" data-tr-alt="Arcade Cabinet çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Arcade Cabinet</h4><p class="tagline" lang="en">Insert coin for chorus</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/holo_y2k.webp" alt="Y2K Holo player screen" data-tr-alt="Y2K Holo çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Y2K Holo</h4><p class="tagline" lang="en">Future 2001, delivered</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/vaporwave_sun.webp" alt="Vaporwave Sun player screen" data-tr-alt="Vaporwave Sun çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Vaporwave Sun</h4><p class="tagline" lang="en">Mall softness, cassette warmth</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/aero_glass.webp" alt="Aero Glass player screen" data-tr-alt="Aero Glass çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Aero Glass</h4><p class="tagline" lang="en">Glossy, gaussian, glorious</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/leonida_fm.webp" alt="Leonida FM player screen" data-tr-alt="Leonida FM çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Leonida FM</h4><p class="tagline" lang="en">Coastline after dark</p><p class="access" data-tr="Premium">Premium</p></li>
+  </ul>
+</section>
+<section class="band" data-band="sports" aria-labelledby="band-sports">
+  <div class="band-head"><h3 id="band-sports" data-tr="Spor">Sports</h3><p data-tr="Her sahada bir şarkı.">Every arena, one song at a time.</p></div>
+  <ul class="cards">
+    <li class="card" data-access="premium"><img src="assets/img/screens/match_day.webp" alt="Match Day player screen" data-tr-alt="Match Day çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Match Day</h4><p class="tagline" lang="en">Ninety minutes under the floodlights</p><p class="access" data-tr="Premium">Premium</p><button type="button" class="wear" data-wear="match_day" data-tr="Bu sayfada dene">Try it on this page</button></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/first_innings.webp" alt="First Innings player screen" data-tr-alt="First Innings çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">First Innings</h4><p class="tagline" lang="en">Leather on willow, all afternoon</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/power_play.webp" alt="Power Play player screen" data-tr-alt="Power Play çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Power Play</h4><p class="tagline" lang="en">Fresh ice, one red light</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/blacktop.webp" alt="Blacktop player screen" data-tr-alt="Blacktop çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Blacktop</h4><p class="tagline" lang="en">Last light, next bucket wins</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/match_point.webp" alt="Match Point player screen" data-tr-alt="Match Point çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Match Point</h4><p class="tagline" lang="en">Long shadows, perfect timing</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/beach_set.webp" alt="Beach Set player screen" data-tr-alt="Beach Set çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Beach Set</h4><p class="tagline" lang="en">Barefoot, sunlit, one more set</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/lane_four.webp" alt="Lane Four player screen" data-tr-alt="Lane Four çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Lane Four</h4><p class="tagline" lang="en">Under the surface, on the clock</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/topspin.webp" alt="Club Set player screen" data-tr-alt="Club Set çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Club Set</h4><p class="tagline" lang="en">Heavy spin, flat ink, club night</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/fourth_down.webp" alt="Fourth Down player screen" data-tr-alt="Fourth Down çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Fourth Down</h4><p class="tagline" lang="en">Leather, lamplight, one more play</p><p class="access" data-tr="Premium">Premium</p></li>
+  </ul>
+</section>
+<section class="band" data-band="material" aria-labelledby="band-material">
+  <div class="band-head"><h3 id="band-material" data-tr="Malzeme ve Mono">Material &amp; Mono</h3><p data-tr="Tek malzeme, tek fikir.">One material, one idea.</p></div>
+  <ul class="cards">
+    <li class="card" data-access="premium"><img src="assets/img/screens/vitrine_glass.webp" alt="Vitrine player screen" data-tr-alt="Vitrine çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Vitrine</h4><p class="tagline" lang="en">Displayed, not touched</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/bauhaus_forms.webp" alt="Bauhaus Forms player screen" data-tr-alt="Bauhaus Forms çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Bauhaus Forms</h4><p class="tagline" lang="en">Circle, square, triangle, song</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/chalkboard.webp" alt="Chalkboard player screen" data-tr-alt="Chalkboard çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Chalkboard</h4><p class="tagline" lang="en">Tonight's set, in chalk</p><p class="access" data-tr="Premium">Premium</p></li>
+    <li class="card" data-access="premium"><img src="assets/img/screens/sumi_ink.webp" alt="Sumi Ink player screen" data-tr-alt="Sumi Ink çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Sumi Ink</h4><p class="tagline" lang="en">One breath, one brush</p><p class="access" data-tr="Premium">Premium</p></li>
+  </ul>
+</section>
+<section class="band" data-band="lights" aria-labelledby="band-lights">
+  <div class="band-head"><h3 id="band-lights" data-tr="Six Lights">Six Lights</h3><p data-tr="Altı ses, tek sahne.">Six voices. One stage.</p></div>
+  <ul class="cards">
+    <li class="card" data-access="free"><img src="assets/img/screens/manifest_group.webp" alt="Six Lights player screen" data-tr-alt="Six Lights çalar ekranı" width="390" height="844" loading="lazy" decoding="async"><h4 lang="en">Six Lights</h4><p class="tagline" lang="en">Six voices. One stage.</p><p class="access" data-tr="Ücretsiz">Free</p></li>
+  </ul>
+</section>
+<!-- skins:end -->
+      <p id="no-match" hidden data-tr="Bu koleksiyonda böyle bir skin yok. Başka bir filtre seç.">No skin in this collection matches. Choose another filter.</p>
     </div>
   </section>
 
-  <section id="features" class="features">
+  <section id="screens">
     <div class="wrap">
-      <h2 data-i18n="feat.title">One engine, everything in place</h2>
-      <p class="section-intro" data-i18n="feat.lead">Whatever the skin, the same capable player runs underneath.</p>
-      <ul class="feature-grid">
-        <li class="feature"><h3 data-i18n="f1.t">Offline and login-free</h3><p data-i18n="f1.d">No account is needed to play music. Your files stay on your device and are never uploaded.</p></li>
-        <li class="feature"><h3 data-i18n="f2.t">Background playback</h3><p data-i18n="f2.d">Keep listening with the screen off, with notification and lock screen controls.</p></li>
-        <li class="feature"><h3 data-i18n="f3.t">5-band equalizer</h3><p data-i18n="f3.d">The Android equalizer with built-in and saved presets, and a sound screen designed by every skin.</p></li>
-        <li class="feature"><h3 data-i18n="f4.t">Library and playlists</h3><p data-i18n="f4.d">Search by title, artist and album, source chips, four sort orders, favorites and playlists.</p></li>
-        <li class="feature"><h3 data-i18n="f5.t">Sleep timer</h3><p data-i18n="f5.d">Fall asleep to your music and let the timer stop it for you.</p></li>
-        <li class="feature"><h3 data-i18n="f6.t">Home screen widgets</h3><p data-i18n="f6.d">Strip and Card widgets for Android carry your active skin to the home screen.</p></li>
-        <li class="feature"><h3 data-i18n="f7.t">9 languages</h3><p data-i18n="f7.d">German, English, Spanish, French, Japanese, Korean, Portuguese (two variants) and Turkish.</p></li>
-        <li class="feature"><h3 data-i18n="f8.t">Ad-free, tracking-free</h3><p data-i18n="f8.d">No advertising, analytics or crash-reporting SDKs.</p></li>
+      <div class="section-head">
+        <h2 data-tr="Skin her ekrana yayılır">A skin goes all the way through</h2>
+        <p data-tr="Çalar, kütüphane ve çalma listesi ekranlarını her skin kendine göre çizer. Ekolayzır ortaktır, renklerini skinden alır.">Skins draw their own player, library and playlist screens. The equalizer is shared and takes its colors from the skin.</p>
+      </div>
+      <ul class="screens">
+          <li><figure><img data-screen="player" src="assets/img/screens/brushed_steel.webp" alt="Brushed Steel player screen" width="390" height="844" loading="lazy" decoding="async"><figcaption data-tr="Çalar">Player</figcaption></figure></li>
+          <li><figure><img data-screen="library" src="assets/img/screens/brushed_steel-library.webp" alt="Brushed Steel library screen" width="390" height="844" loading="lazy" decoding="async"><figcaption data-tr="Kütüphane">Library</figcaption></figure></li>
+          <li><figure><img data-screen="playlists" src="assets/img/screens/brushed_steel-playlists.webp" alt="Brushed Steel playlists screen" width="390" height="844" loading="lazy" decoding="async"><figcaption data-tr="Çalma listeleri">Playlists</figcaption></figure></li>
+          <li><figure><img data-screen="equalizer" src="assets/img/screens/brushed_steel-equalizer.webp" alt="Brushed Steel equalizer screen" width="390" height="844" loading="lazy" decoding="async"><figcaption data-tr="Ekolayzır">Equalizer</figcaption></figure></li>
       </ul>
-      <ul class="shots">
-        <li><figure><img src="assets/img/shots/shot-neon-grid-equalizer.webp" alt="The equalizer screen in the Neon Grid skin" width="390" height="844" loading="lazy"><figcaption data-i18n="shots.eq">Equalizer: Neon Grid</figcaption></figure></li>
-        <li><figure><img src="assets/img/shots/shot-white-cube-library.webp" alt="The library screen in the White Cube skin" width="390" height="844" loading="lazy"><figcaption data-i18n="shots.lib">Library: White Cube</figcaption></figure></li>
-        <li><figure><img src="assets/img/shots/shot-xerox-punk-library.webp" alt="The library screen in the Xerox Punk skin" width="390" height="844" loading="lazy"><figcaption data-i18n="shots.xer">Library: Xerox Punk</figcaption></figure></li>
-      </ul>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-tr="Hepsinin altında aynı çalar">The same player under all of them</h2>
+      </div>
+      <div class="features">
+        <div class="feature-group">
+          <h3 data-tr="Dinle">Listen</h3>
+          <ul>
+            <li data-tr="Çevrimdışı ve hesapsız çalar">Plays offline, with no account</li>
+            <li data-tr="Ekran kapalıyken de çalar, kilit ekranından yönetilir">Keeps going with the screen off, with lock screen controls</li>
+            <li data-tr="İnternet radyosu araması ve favori istasyonlar">Internet radio search and favorite stations</li>
+            <li data-tr="Şarkının yanındaki dosyadan şarkı sözü">Lyrics from a file saved next to the song</li>
+            <li data-tr="Uyku zamanlayıcısı">Sleep timer</li>
+          </ul>
+        </div>
+        <div class="feature-group">
+          <h3 data-tr="Düzenle">Organize</h3>
+          <ul>
+            <li data-tr="Başlık, sanatçı ve albüme göre arama">Search by title, artist and album</li>
+            <li data-tr="Dört sıralama ve kaynak filtreleri">Four sort orders and source filters</li>
+            <li data-tr="Çalma listeleri ve favoriler">Playlists and favorites</li>
+          </ul>
+        </div>
+        <div class="feature-group">
+          <h3 data-tr="Biçimlendir">Shape</h3>
+          <ul>
+            <li data-tr="Android'de kaydedilebilir ön ayarlı 5 bantlı ekolayzır">5-band equalizer on Android, with presets you can save</li>
+            <li data-tr="Skinlerin içinde renk seçenekleri">Color variants inside the skins</li>
+            <li data-tr="Çoğu skin için Şerit ve Kart ana ekran widget'ları">Strip and Card home screen widgets for most skins</li>
+            <li data-tr="Türkçe dahil dokuz dil">Nine languages, Turkish included</li>
+          </ul>
+        </div>
+        <div class="feature-group">
+          <h3 data-tr="Gizli kalsın">Private</h3>
+          <ul>
+            <li data-tr="Reklam yok">No ads</li>
+            <li data-tr="Analitik ya da çökme raporlama SDK'sı yok">No analytics or crash-reporting SDKs</li>
+            <li data-tr="Müziğin ve listelerin cihazında kalır">Your music and playlists stay on your device</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="desktop">
+    <div class="wrap desktop-grid">
+      <div>
+        <h2><span lang="en">Windows</span> <span data-tr="sürümü yakında">version coming soon</span></h2>
+        <p data-tr="Bilgisayarda Soniform geniş bir pencereye yayılır: solda kütüphane, sağda çalan parça. Renkler ve yazı tipleri seçtiğin skinden gelir.">On a computer, Soniform opens into one wide window, with your library on the left and the current track on the right. Colors and fonts come from the skin you pick.</p>
+        <dl class="keys">
+          <div><dt><kbd>Space</kbd></dt><dd data-tr="Çal veya duraklat">Play or pause</dd></div>
+          <div><dt><kbd>Shift + →</kbd></dt><dd data-tr="Sonraki parça">Next track</dd></div>
+          <div><dt><kbd>Ctrl + O</kbd></dt><dd data-tr="Dosya ekle">Add files</dd></div>
+          <div><dt><kbd>Ctrl + F</kbd></dt><dd data-tr="Ara">Search</dd></div>
+          <div><dt><kbd>F11</kbd></dt><dd data-tr="Tam ekran">Full screen</dd></div>
+        </dl>
+      </div>
+      <img class="desktop-shot" src="assets/img/screens/desktop.webp" alt="Soniform on Windows in the Neon Grid skin, showing the library, playlists and the current track" data-tr-alt="Neon Grid skiniyle Windows'ta Soniform: kütüphane, çalma listeleri ve çalan parça" width="1440" height="900" loading="lazy" decoding="async">
     </div>
   </section>
 
   <section id="pricing">
     <div class="wrap">
-      <h2 data-i18n="price.title">Fair pricing</h2>
-      <p class="section-intro" data-i18n="price.lead">Playback is never locked. Skins only change how the app looks.</p>
-      <div class="tiers">
-        <div class="tier"><span class="big">7</span><h3 data-i18n="price.free">Free skins</h3><p data-i18n="price.freeD">The six original interfaces and Six Lights work without an account.</p></div>
-        <div class="tier"><span class="big">33</span><h3 data-i18n="price.each">Premium skins</h3><p data-i18n="price.eachD">Each is a one-time purchase through Google Play. Play shows prices for your region.</p></div>
-        <div class="tier"><span class="big">1</span><h3 data-i18n="price.sign">Sign-in only to buy</h3><p data-i18n="price.signD">Google sign-in is used only for purchases. Google Play verifies the payment.</p></div>
+      <div class="section-head">
+        <h2 data-tr="Müzik çalmak ücretsiz">Playing music is free</h2>
+        <p data-tr="Ücretli olan yalnızca ek skinler. Fiyatları Google Play kendi para biriminde gösterir.">Only the extra skins cost money. Google Play shows prices in your currency.</p>
       </div>
+      <ul class="prices">
+        <li><b data-count="free">7</b><h3 data-tr="Ücretsiz skin">Free skins</h3><p data-tr="Altı orijinal skin ve Six Lights. Hesap gerekmez.">The six originals and Six Lights. No account needed.</p></li>
+        <li><b data-count="premium">40</b><h3 data-tr="Premium skin">Premium skins</h3><p data-tr="Beğendiğini tek tek al. Bir kez öder, hep kullanırsın.">Buy the ones you like. Pay once and keep them.</p></li>
+        <li><b data-tr="Hepsi">All</b><h3>Soniform Premium</h3><p data-tr="Abonelik sürdükçe bütün premium skinler açık kalır. Yeni çıkanlar da dahil.">A subscription that opens every premium skin while it is active, including new ones.</p></li>
+      </ul>
     </div>
   </section>
 
-  <section id="faq" class="faq">
-    <div class="wrap">
-      <h2 data-i18n="faq.title">Frequently asked questions</h2>
-      <details><summary data-i18n="q1">Do I need an account to play music?</summary><p data-i18n="a1">No. Playback, the library and the free skins need no sign-in and work offline. Signing in is only for buying skins.</p></details>
-      <details><summary data-i18n="q2">Is my music uploaded?</summary><p data-i18n="a2">No. Soniform does not send your music, library, playlists or file paths to Soniform servers.</p></details>
-      <details><summary data-i18n="q3">Which platforms are supported?</summary><p data-i18n="a3">The first release is Android through Google Play. There is no iOS announcement yet.</p></details>
-      <details><summary data-i18n="q4">Can I restore purchases on a new device?</summary><p data-i18n="a4">Yes. Use the restore action in the app with the same Google account.</p></details>
-      <details><summary data-i18n="q5">How do I delete my account and data?</summary><p data-i18n="a5">You can delete it from the account screen in the app. See the account deletion page for details.</p></details>
-    </div>
-  </section>
-
-  <section id="get" class="get">
-    <div class="wrap">
-      <h2 data-i18n="get.title">Coming soon to Google Play</h2>
-      <p class="section-intro" style="margin-inline:auto" data-i18n="get.lead">Soniform will be released for Android through Google Play.</p>
-      <div class="cta"><span class="btn btn-primary" role="link" aria-disabled="true" data-i18n="get.btn">Google Play: coming soon</span></div>
-      <p class="note" data-i18n="get.note">The store link will appear here when the listing is live.</p>
+  <section id="faq">
+    <div class="wrap faq-grid">
+      <h2 data-tr="Sık sorulan sorular">Questions</h2>
+      <div class="faq">
+        <details><summary data-tr="Müzik çalmak için hesap gerekir mi?">Do I need an account to play music?</summary><p data-tr="Hayır. Çalma, kütüphane ve ücretsiz skinler giriş istemez, çevrimdışı çalışır. Giriş yalnızca skin veya Premium satın alırken gerekir.">No. Playback, the library and the free skins need no sign-in and work offline. You sign in only to buy skins or Premium.</p></details>
+        <details><summary data-tr="Müziğim sunucuya yükleniyor mu?">Is my music uploaded?</summary><p data-tr="Hayır. Soniform müziğini, kütüphaneni, çalma listelerini veya dosya yollarını sunucularına göndermez.">No. Soniform does not send your music, library, playlists or file paths to its servers.</p></details>
+        <details><summary data-tr="Premium'u iptal edersem skinlerime ne olur?">What happens to my skins if I cancel Premium?</summary><p data-tr="Tek tek satın aldığın skinler sende kalır. Yalnızca Premium ile açılanlar abonelik bitince yeniden kilitlenir. Ücretsiz skinler her zaman çalışır.">Skins you bought one by one stay yours. Skins that were open only through Premium lock again when the subscription ends. The free skins always work.</p></details>
+        <details><summary data-tr="Satın aldıklarımı yeni cihazda geri yükleyebilir miyim?">Can I restore purchases on a new device?</summary><p data-tr="Evet. Aynı Google hesabıyla uygulamadaki geri yükleme seçeneğini kullan.">Yes. Use the restore action in the app with the same Google account.</p></details>
+        <details><summary data-tr="Hangi platformlar destekleniyor?">Which platforms are supported?</summary><p data-tr="Önce Google Play üzerinden Android geliyor. iOS için henüz bir duyuru yok.">Android comes first, through Google Play. There is no iOS announcement yet.</p></details>
+        <details><summary data-tr="Windows sürümü var mı?">Is there a Windows version?</summary><p data-tr="Hazırlanıyor. Henüz herkese açık bir indirme yok, bağlantı bu sayfaya eklenecek.">It is on the way. There is no public download yet; the link will appear on this page.</p></details>
+        <details><summary data-tr="Hesabımı ve verilerimi nasıl silerim?">How do I delete my account and data?</summary><p><span data-tr="Uygulamadaki hesap ekranından silebilirsin. Adımlar burada:">Delete it from the account screen in the app. The steps are here:</span> <a href="account-deletion/" data-tr="Hesap ve veri silme">Account and data deletion</a></p></details>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <span data-i18n="foot.copy">© 2026 Soniform</span>
+    <p><strong>Soniform</strong> <span data-tr="Yakında Google Play'de">Coming soon to Google Play</span></p>
     <ul>
-      <li><a href="privacy/" data-i18n="foot.privacy">Privacy policy</a></li>
-      <li><a href="account-deletion/" data-i18n="foot.delete">Account and data deletion</a></li>
+      <li><a href="privacy/" data-tr="Gizlilik politikası">Privacy policy</a></li>
+      <li><a href="account-deletion/" data-tr="Hesap ve veri silme">Account and data deletion</a></li>
       <li><a data-contact href="#">Contact</a></li>
     </ul>
+    <p>© 2026 Ercan Labs</p>
   </div>
 </footer>
-<script src="assets/js/site.js"></script>
 </body>
 </html>
