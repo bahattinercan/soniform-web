@@ -3,11 +3,19 @@
 Static marketing site for Soniform (landing, privacy policy, account/data deletion). Plain HTML/CSS/JS, no build step, no npm dependencies. Do not add one without asking.
 
 ## Layout
-- `index.html`: landing. Copy is English in HTML; Turkish strings live in `assets/js/site.js` (`T.tr`, keyed by `data-i18n`).
-- `privacy/`, `account-deletion/`: both languages are inline (`<div lang="en">` / `<div lang="tr">`), toggled by CSS. This page now supersedes `../soniform-mobile/docs/release/privacy-policy.md`, which is older; sync that file in the mobile repo.
-- `assets/img/skins/<id>.webp`: copied from `soniform-mobile/assets/key_art/<id>/cover.webp` (512 px). A new skin needs an entry in `BANDS` in `site.js` and an image.
-- Skin bands and free/premium sets mirror `soniform-mobile/lib/skins/bands.dart` and `market_catalog.dart`.
+- `index.html`: landing. English copy is in the HTML; Turkish sits beside it in `data-tr` (text), `data-tr-alt` (image alt) and `data-tr-label` (aria-label). An element with `data-tr` must contain text only. Skin names and taglines stay English and carry `lang="en"`.
+- `privacy/`, `account-deletion/`: both languages are inline (`<div lang="en">` / `<div lang="tr">`), toggled by CSS. This page now supersedes `../soniform-mobile/docs/release/privacy-policy.md`, which is older; sync that file in the mobile repo. These pages always use the Brushed Steel look.
+- `assets/css/site.css`: structure and components, written only against variables. `assets/css/skins.css`: one block per site skin with the variables, material and hero layout.
+- `assets/js/site.js`: language, skin switching, catalogue filters. It loads render-blocking on purpose, so no visitor sees the wrong language first.
+- `tools/sync_app_assets.py`: copies screens, key art and fonts from `../soniform-mobile` and writes the 47 cards between the `skins:start` and `skins:end` markers. Never edit those cards or the generated assets by hand.
 - GitHub Pages serves this folder from `main` / root on the public repo at https://soniform.com.tr/ (`CNAME` + `.nojekyll`). DNS lives at NetVay: apex A records to GitHub Pages and `CNAME www` to `bahattinercan.github.io`.
+
+## Site skins
+- The page can wear six skins: `brushed_steel` (default), `xerox_punk`, `neon_grid`, `cassette_kid`, `match_day`, `phosphor_crt`. `?skin=<id>` links to one.
+- Adding one means: `SITE_SKINS` in the sync tool and in `site.js`, a queue row in `index.html`, the font map in the `index.html` head script, and a block in `skins.css`.
+- Take colors, fonts and shapes from the skin's own `palette.dart` and `skin.dart`, then compare with its screen in `assets/img/screens/`.
+- Permanent Marker, Orbitron and Share Tech Mono have no ğ, ş or İ. `skins.css` replaces them under `:lang(tr)`; do the same for any new font that lacks them.
+- When the app's catalogue changes, run the sync (`--cards` is enough for names and tiers) and update the `data-count` numbers, the page title, the meta descriptions and the hero sentence.
 
 ## Before publishing
 - `CONTACT_EMAIL` in `assets/js/site.js` is the app's feedback address; every `data-contact` link is filled from it, so write sentences so the address works as the link text.
@@ -16,4 +24,8 @@ Static marketing site for Soniform (landing, privacy policy, account/data deleti
 - Canonical URLs, `sitemap.xml`, the sitemap line in `robots.txt` and `CNAME` are live for https://soniform.com.tr/. Add the Play listing link once the listing exists.
 
 ## Gate
-Serve locally (`python -m http.server 4200`) and check at 320/390/768/1440 px for overflow, contrast and focus; test the language switch and band filters.
+```bash
+python tools/sync_app_assets.py --check   # cards, counts and assets match ../soniform-mobile
+python -m http.server 4200                # then check in the browser
+```
+Check 320/390/768/1440 px in all six skins and both languages for overflow, contrast and focus; test the skin switch, the language switch and the filters. A full sync also needs Pillow, fonttools and brotli (use a temporary venv).

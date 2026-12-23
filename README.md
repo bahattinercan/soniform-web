@@ -5,16 +5,16 @@
 [English](#english) · [Türkçe](#türkçe)
 
 <p align="center">
-  <img src="assets/img/shots/player-xerox-punk.webp" alt="Xerox Punk skin" width="180">
-  <img src="assets/img/shots/player-neon-grid.webp" alt="Neon Grid skin" width="180">
-  <img src="assets/img/shots/player-white-cube.webp" alt="White Cube skin" width="180">
+  <img src="assets/img/screens/xerox_punk.webp" alt="Xerox Punk skin" width="180">
+  <img src="assets/img/screens/neon_grid.webp" alt="Neon Grid skin" width="180">
+  <img src="assets/img/screens/phosphor_crt.webp" alt="Phosphor CRT skin" width="180">
 </p>
 
 ---
 
 ## English
 
-The public website for **Soniform**, a multi-skin music player with one audio engine and 38 completely different interfaces. The app lives in [`soniform-mobile`](https://github.com/bahattinercan/soniform-mobile); its market API lives in [`soniform-backend`](https://github.com/bahattinercan/soniform-backend).
+The public website for **Soniform**, a multi-skin music player with one audio engine and 47 completely different interfaces. The app lives in [`soniform-mobile`](https://github.com/bahattinercan/soniform-mobile); its market API lives in [`soniform-backend`](https://github.com/bahattinercan/soniform-backend).
 
 The site is published at <https://soniform.com.tr/> on GitHub Pages.
 
@@ -22,7 +22,7 @@ The site is published at <https://soniform.com.tr/> on GitHub Pages.
 
 | Path | Purpose |
 |---|---|
-| `/` | Landing page: hero, 38-skin gallery filtered by collection and free/premium, features, pricing tiers, FAQ, Google Play "coming soon" |
+| `/` | Landing page that can wear six of the app's skins: skin player, 47-skin catalogue with filters, features, Windows preview, pricing, FAQ |
 | `/privacy/` | Privacy policy (required for the Google Play listing) |
 | `/account-deletion/` | How to delete an account and export data (required by Google Play) |
 
@@ -30,8 +30,9 @@ The site is published at <https://soniform.com.tr/> on GitHub Pages.
 
 - Plain HTML, CSS and JavaScript. No build step, no npm dependencies.
 - English and Turkish with a language switch; the choice is remembered (`?lang=tr` also works).
-- Dark theme, responsive from 320 px to wide desktop, keyboard and reduced-motion friendly.
-- Skin artwork is lazy-loaded WebP; the hero is the only above-the-fold image set.
+- Six complete looks taken from the app: Brushed Steel, Xerox Punk, Neon Grid, Cassette Kid, Match Day and Phosphor CRT. `?skin=neon_grid` links to one.
+- Responsive from 320 px to wide desktop, keyboard and reduced-motion friendly, readable without JavaScript.
+- App screens are lazy-loaded WebP; fonts are self-hosted subsets, loaded only for the skin in use.
 
 ### Run locally
 
@@ -43,18 +44,21 @@ python -m http.server 4200
 ### Project layout
 
 ```
-index.html               landing page (English copy; Turkish strings in assets/js/site.js)
+index.html               landing page (English copy; Turkish beside it in data-tr attributes)
 privacy/index.html       privacy policy, both languages inline
 account-deletion/        account and data deletion, both languages inline
-assets/css/site.css      design tokens, layout, responsive rules
-assets/js/site.js        i18n dictionary, skin gallery and filters, language switch
-assets/img/skins/        one 512 px WebP per skin (from soniform-mobile key art)
-assets/img/shots/        player screenshots used on the page
+assets/css/site.css      structure and components
+assets/css/skins.css     the six site skins: variables, materials, hero layouts
+assets/js/site.js        language, skin switching, catalogue filters
+assets/img/screens/      app screens, one player screen per skin (generated)
+assets/img/art/          key art for the six site skins (generated)
+assets/fonts/            WOFF2 subsets and their licenses (generated)
+tools/sync_app_assets.py copies all of the above from ../soniform-mobile
 ```
 
 ### Keeping it in sync with the app
 
-- Skin list, collections and free/premium split mirror `soniform-mobile/lib/skins/bands.dart` and `market_catalog.dart`. A new skin needs an entry in `BANDS` in `site.js` and an image in `assets/img/skins/`.
+- Skin list, collections and free/premium split mirror `soniform-mobile/lib/skins/bands.dart` and `market_catalog.dart`. After a change in the app, run `python tools/sync_app_assets.py`; `--check` reports drift without changing anything.
 - The privacy text mirrors `soniform-mobile/docs/release/privacy-policy.md`.
 
 ### Before publishing
@@ -72,7 +76,7 @@ See [`AGENTS.md`](AGENTS.md) for contributor conventions.
 
 ## Türkçe
 
-**Soniform**'un herkese açık web sitesi. Soniform, tek ses motoru üzerine kurulu 38 tamamen farklı arayüze sahip çok skinli bir müzik çalardır. Uygulama [`soniform-mobile`](https://github.com/bahattinercan/soniform-mobile), pazar API'si [`soniform-backend`](https://github.com/bahattinercan/soniform-backend) reposundadır.
+**Soniform**'un herkese açık web sitesi. Soniform, tek ses motoru üzerine kurulu 47 tamamen farklı arayüze sahip çok skinli bir müzik çalardır. Uygulama [`soniform-mobile`](https://github.com/bahattinercan/soniform-mobile), pazar API'si [`soniform-backend`](https://github.com/bahattinercan/soniform-backend) reposundadır.
 
 Site <https://soniform.com.tr/> adresinde GitHub Pages üzerinde yayınlanır.
 
@@ -80,7 +84,7 @@ Site <https://soniform.com.tr/> adresinde GitHub Pages üzerinde yayınlanır.
 
 | Yol | Amaç |
 |---|---|
-| `/` | Tanıtım sayfası: hero, koleksiyon ve ücretsiz/premium filtreli 38 skinlik galeri, özellikler, fiyat kademeleri, SSS, Google Play "yakında" |
+| `/` | Uygulamanın altı skinine bürünebilen tanıtım sayfası: skin çalar, filtreli 47 skinlik katalog, özellikler, Windows önizlemesi, fiyatlar, SSS |
 | `/privacy/` | Gizlilik politikası (Google Play kaydı için gerekli) |
 | `/account-deletion/` | Hesap silme ve veri dışa aktarma adımları (Google Play için gerekli) |
 
@@ -88,8 +92,9 @@ Site <https://soniform.com.tr/> adresinde GitHub Pages üzerinde yayınlanır.
 
 - Düz HTML, CSS ve JavaScript. Derleme adımı ve npm bağımlılığı yok.
 - Dil düğmesiyle İngilizce ve Türkçe; seçim hatırlanır (`?lang=tr` de çalışır).
-- Koyu tema, 320 px'ten geniş masaüstüne duyarlı yerleşim, klavye ve azaltılmış hareket desteği.
-- Skin görselleri tembel yüklenen WebP; ekranın üstündeki tek görsel grubu hero'dur.
+- Uygulamadan alınan altı eksiksiz görünüm: Brushed Steel, Xerox Punk, Neon Grid, Cassette Kid, Match Day ve Phosphor CRT. `?skin=neon_grid` ile birine bağlantı verilebilir.
+- 320 px'ten geniş masaüstüne duyarlı yerleşim, klavye ve azaltılmış hareket desteği. JavaScript olmadan da okunur.
+- Uygulama ekranları tembel yüklenen WebP. Fontlar sitede barınır ve yalnızca kullanılan skin için yüklenir.
 
 ### Yerelde çalıştırma
 
@@ -101,18 +106,21 @@ python -m http.server 4200
 ### Proje yapısı
 
 ```
-index.html               tanıtım sayfası (İngilizce metin; Türkçe metinler assets/js/site.js içinde)
+index.html               tanıtım sayfası (İngilizce metin; Türkçesi data-tr özniteliklerinde)
 privacy/index.html       gizlilik politikası, iki dil de sayfada
 account-deletion/        hesap ve veri silme, iki dil de sayfada
-assets/css/site.css      tasarım değişkenleri, yerleşim, duyarlı kurallar
-assets/js/site.js        çeviri sözlüğü, skin galerisi ve filtreler, dil düğmesi
-assets/img/skins/        skin başına 512 px WebP (soniform-mobile kapak görsellerinden)
-assets/img/shots/        sayfada kullanılan oynatıcı ekran görüntüleri
+assets/css/site.css      yapı ve bileşenler
+assets/css/skins.css     altı site skini: değişkenler, malzeme, hero yerleşimi
+assets/js/site.js        dil, skin değiştirme, katalog filtreleri
+assets/img/screens/      uygulama ekranları, skin başına bir çalar ekranı (üretilir)
+assets/img/art/          altı site skininin kapak görselleri (üretilir)
+assets/fonts/            WOFF2 alt kümeleri ve lisansları (üretilir)
+tools/sync_app_assets.py bunları ../soniform-mobile içinden kopyalar
 ```
 
 ### Uygulamayla senkron tutma
 
-- Skin listesi, koleksiyonlar ve ücretsiz/premium ayrımı `soniform-mobile/lib/skins/bands.dart` ve `market_catalog.dart` dosyalarını yansıtır. Yeni skin için `site.js` içindeki `BANDS` listesine kayıt ve `assets/img/skins/` altına görsel gerekir.
+- Skin listesi, koleksiyonlar ve ücretsiz/premium ayrımı `soniform-mobile/lib/skins/bands.dart` ve `market_catalog.dart` dosyalarını yansıtır. Uygulama değişince `python tools/sync_app_assets.py` çalıştırın. `--check` hiçbir şeyi değiştirmeden farkları bildirir.
 - Gizlilik metni `soniform-mobile/docs/release/privacy-policy.md` dosyasını yansıtır.
 
 ### Yayından önce
