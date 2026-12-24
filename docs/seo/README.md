@@ -8,6 +8,7 @@ Copilot, AI Overviews). Scope: the public site in this repository only (decision
 | [`baseline-2026-12.md`](baseline-2026-12.md) | Measurements on the live site before the change: geo audit score, Lighthouse, markup inventory, AI prompt set |
 | [`keywords.md`](keywords.md) | Keyword clusters (Turkish and English), the evidence behind each and the page that targets it |
 | [`results-2026-12-24.md`](results-2026-12-24.md) | What changed, how it was verified, what still needs a human (Search Console, Bing, post-deploy audit) |
+| [`ai-visibility-2026-12-24.md`](ai-visibility-2026-12-24.md) | First Gemini run of the 25-prompt AI visibility set: 0 mentions, 0 citations; method, table and limits |
 
 ## Locked decisions (owner, 24 December 2026)
 
