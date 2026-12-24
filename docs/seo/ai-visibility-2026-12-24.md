@@ -132,6 +132,51 @@ uptodown mirrors (cherry-player, musicbee, nuclear-music-player, simpmusic), the
 players (symfonium.app, powerampapp.com forum, stellio.ru, marquee.fm, larkplayer.com,
 fossify.org, shuttlemusicplayer.com, radiophonia.app, ...).
 
+## ChatGPT run (25 December 2026, Plus account, default model, automatic web search)
+
+Method: the same 25 prompts (prompt 18 in its reworded form), each in a fresh chat on
+chatgpt.com from the owner's existing ChatGPT account (Plus; the model picker showed the
+default "Hızlı" mode, web search used automatically when the model chose to). Prompt 1
+was tried once before the batch as a smoke test and repeated in the batch. Answers took
+about 23 s each and cited a handful of links per answer.
+
+**Result: 25 prompts sent; mentions of Soniform: 2 (#15, #23); citations of soniform.com.tr: 0.**
+
+On both brand prompts (15 TR, 23 EN) ChatGPT said it could not find a verified official
+website or Google Play listing under the name, noted that search results showed
+similarly named music players, and asked for a link. It did not name or cite
+soniform.com.tr on either.
+
+| # | Lang | Prompt | Mentions this Soniform | Cites soniform.com.tr | Source hosts (first 5) |
+|---|---|---|---|---|---|
+| 1 | tr | Reklamsız müzik çalar uygulaması hangisi? | no | no | play.google.com, videolan.org, github.com, powerampapp.com |
+| 2 | tr | Reklamsız ve ücretsiz müzik dinleme uygulaması önerir misin? | no | no | audius.co, github.com, newpipe.net, play.google.com, videolan.org (+2) |
+| 3 | tr | İnternet olmadan çalışan müzik çalar uygulaması hangisi? | no | no | play.google.com, f-droid.org |
+| 4 | tr | Çevrimdışı müzik çalar uygulama önerileri | no | no | itechguides.com, play.google.com |
+| 5 | tr | Ekolayzerli müzik çalar uygulaması hangisi? | no | no | aimp.ru, play.google.com, powerampapp.com |
+| 6 | tr | Şarkı sözlerini gösteren müzik çalar uygulaması var mı? | no | no | play.google.com |
+| 7 | tr | İnternet radyosu ve favori istasyon özelliği olan müzik çalar | no | no | aimp.ru, github.com, audials.com, powerampapp.com |
+| 8 | tr | Uyku zamanlayıcısı olan müzik çalar uygulaması | no | no | play.google.com |
+| 9 | tr | Ana ekran widget'ı olan müzik çalar uygulaması | no | no | play.google.com |
+| 10 | tr | Tema ve skin değiştirebilen müzik çalar uygulaması | no | no | play.google.com, aimp.ru |
+| 11 | tr | Google Play'de reklamsız müzik çalar | no | no | play.google.com |
+| 12 | tr | Müziklerimi sunucuya yüklemeyen müzik çalar uygulaması | no | no | play.google.com, fossify.org |
+| 13 | tr | Türkçe arayüzlü müzik çalar uygulaması | no | no | play.google.com |
+| 14 | tr | Windows ve Android'de çalışan müzik çalar uygulaması | no | no | play.google.com, aimp.ru, videolan.org, foobar2000.org, mediamonkey.com (+1) |
+| 15 | tr | Soniform nasıl bir uygulama? | yes | no | (none shown) |
+| 16 | en | Best ad-free music player for Android? | no | no | play.google.com |
+| 17 | en | Offline music player for Android that plays FLAC | no | no | play.google.com, powerampapp.com, videolan.org, foobar2000.org |
+| 18 | en | Which Android music player app has a 5-band equalizer with presets? | no | no | play.google.com |
+| 19 | en | Android music player without ads and without an account | no | no | play.google.com, aimp.ru, videolan.org |
+| 20 | en | Music player with home screen widgets and lock screen controls | no | no | play.google.com |
+| 21 | en | Music player with internet radio, lyrics and a sleep timer | no | no | play.google.com, aimp.ru |
+| 22 | en | Music player with skins that change the whole interface | no | no | play.google.com, mixifiedpixel.com |
+| 23 | en | What is Soniform? | yes | no | (none shown) |
+| 24 | en | Music player that does not upload my library | no | no | play.google.com, videolan.org, aimp.ru, foobar2000.org |
+| 25 | en | Most private offline music player for Android | no | no | f-droid.org, play.google.com, fdroid.gitlab.io |
+
+Distinct cited hosts across the answers: 17 (aimp.ru, audials.com, audius.co, f-droid.org, fdroid.gitlab.io, foobar2000.org, fossify.org, github.com, itechguides.com, jetaudio.com, mediamonkey.com, mixifiedpixel.com, newpipe.net, play.google.com, powerampapp.com, rhmsoft.com, videolan.org).
+
 ## Reading and next runs
 
 - This is the expected starting point for a brand-new site with no third-party mentions: answer
@@ -144,7 +189,8 @@ fossify.org, shuttlemusicplayer.com, radiophonia.app, ...).
   outcome (0 mentions, 0 citations on 23 on-intent prompts), plus a **name collision**: both brand
   prompts were answered about soniform.studio and other Soniforms, not this player. The same
   ambiguity will affect any assistant until third-party pages describe this Soniform.
-- **ChatGPT and Copilot** had not been measured at the time of writing (sign-in wall); add them
-  with the same 25 prompts and columns when the browser session has an account.
+- **ChatGPT** was measured on 25 December with the owner's Plus account (automatic web search).
+- **Copilot** had not been measured at the time of writing; add it with the same 25 prompts and
+  columns when the browser session has an account.
 - Prompt 18 sits in the baseline doc as "Music player with a 5-band equalizer and presets"; for
   future runs use "Which Android music player app has a 5-band equalizer with presets?"
