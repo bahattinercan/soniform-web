@@ -3,6 +3,7 @@
 
     python tools/sync_app_assets.py            # rewrite cards, screens and fonts
     python tools/sync_app_assets.py --cards    # rewrite only the cards in index.html
+    python tools/sync_app_assets.py --screens  # rewrite screens and cards, keep the fonts
     python tools/sync_app_assets.py --check    # change nothing, exit 1 on drift
 
 Maintainer tool: the published site needs no build. It reads ../soniform-mobile (override with
@@ -48,6 +49,18 @@ BANDS = {
                         "Eğlenceli ve Retro", "Jetonlu oyunlar, parlak krom, gün batımları ve sahil geceleri."),
     "SPORTS": ("sports", "Sports", "Every arena, one song at a time.",
                "Spor", "Her sahada bir şarkı."),
+    "GENRES": ("genres", "Genres", "Every genre gets a room of its own.",
+               "Türler", "Her türün kendi odası var."),
+    "PLUSH": ("plush", "Plush", "Soft toys with a song in the stuffing.",
+              "Pelüş", "İçi şarkıyla doldurulmuş yumuşak oyuncaklar."),
+    "ANIME": ("anime", "Anime", "Hand-painted places from stories of our own.",
+              "Anime", "Kendi hikâyelerimizden elle boyanmış yerler."),
+    "GAMES": ("games", "Games", "One more level, one more track.",
+              "Oyunlar", "Bir seviye daha, bir parça daha."),
+    "NATURE": ("nature", "Nature", "Weather, water and stone, drawn as a player.",
+               "Doğa", "Hava, su ve taş, birer çalar olarak çizilmiş."),
+    "INSTRUMENTS & STAGES": ("instruments", "Instruments & Stages", "The things music is made on.",
+                             "Enstrümanlar ve Sahneler", "Müziğin yapıldığı şeyler."),
     "MATERIAL & MONO": ("material", "Material & Mono", "One material, one idea.",
                         "Malzeme ve Mono", "Tek malzeme, tek fikir."),
     "SIX LIGHTS": ("lights", "Six Lights", "Six voices. One stage.",
@@ -203,6 +216,7 @@ def main() -> int:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--cards", action="store_true")
+    mode.add_argument("--screens", action="store_true")
     args = parser.parse_args()
 
     catalogue = read_catalogue(args.app)
@@ -228,6 +242,7 @@ def main() -> int:
 
     if not args.cards:
         write_screens(jobs)
+    if not args.cards and not args.screens:
         write_fonts(args.app)
     INDEX.write_text(head + cards + tail, encoding="utf-8", newline="\n")
     print(f"written: {summary}")
