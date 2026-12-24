@@ -9,7 +9,7 @@
 - Account: optional. Google sign-in is needed only to buy skins or Premium; playback, the library and the free skins work offline without an account.
 - Features: library search by title, artist and album; playlists, favourites and smart lists; a 5-band equalizer on Android with 17 presets and saved presets; internet radio search and favourite stations (HTTPS streams); lyrics from a .lrc or .txt file saved next to the song; sleep timer; playback speed from 0.75x to 2x; strip and card home screen widgets for most skins; nine languages including English and Turkish.
 - Privacy: music, playlists, favourites and settings stay on the device. Soniform does not upload music, library or file paths, shows no ads and bundles no analytics SDKs.
-- Maker: Ercan Labs. Contact: bahattin.ercan.job@gmail.com.
+- Maker: Ercan Labs, the software studio of Bahattin Ercan (https://github.com/bahattinercan). Contact: bahattin.ercan.job@gmail.com.
 
 ## Pages
 
@@ -21,6 +21,7 @@
 - [Ad-free music player](https://soniform.com.tr/features/ad-free-music-player/) · [Reklamsız müzik çalar](https://soniform.com.tr/tr/ozellikler/reklamsiz-muzik-calar/)
 - [Offline music player](https://soniform.com.tr/features/offline-music-player/) · [Çevrimdışı müzik çalar](https://soniform.com.tr/tr/ozellikler/cevrimdisi-muzik-calar/)
 - [Music player with equalizer](https://soniform.com.tr/features/music-player-with-equalizer/) · [Ekolayzerli müzik çalar](https://soniform.com.tr/tr/ozellikler/ekolayzerli-muzik-calar/)
+- [About Soniform](https://soniform.com.tr/about/) · [Soniform hakkında](https://soniform.com.tr/tr/hakkinda/): who makes it, why 80 skins, how it is funded and how this site works
 - [Privacy policy](https://soniform.com.tr/privacy/) · [Account and data deletion](https://soniform.com.tr/account-deletion/)
 
 ## Optional

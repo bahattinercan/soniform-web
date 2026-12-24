@@ -161,6 +161,8 @@ kbd { font: .85rem/1.4 var(--font-label); padding: .15rem .5rem; border: var(--b
 .page-head { padding: clamp(1.5rem, 4vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2.5rem); }
 .page-head h1 { max-width: 20em; font-size: calc(clamp(2rem, 1.2rem + 3.2vw, 3.6rem) * var(--display-scale, 1)); }
 .page-head .lead { max-width: 42em; margin-top: 1rem; }
+.byline { margin-top: .65rem; color: var(--muted); font-family: var(--font-label); font-size: calc(.8rem * var(--label-scale, 1)); }
+.byline a { display: inline-flex; align-items: center; min-height: 44px; }
 .crumbs { margin-bottom: .75rem; font-family: var(--font-label); font-size: calc(.85rem * var(--label-scale, 1)); }
 .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; }
 .crumbs li + li::before { content: "/"; margin-right: .5rem; color: var(--muted); }

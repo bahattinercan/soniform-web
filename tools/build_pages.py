@@ -42,6 +42,7 @@ PATHS = {
     "adfree": {"en": "/features/ad-free-music-player/", "tr": "/tr/ozellikler/reklamsiz-muzik-calar/"},
     "offline": {"en": "/features/offline-music-player/", "tr": "/tr/ozellikler/cevrimdisi-muzik-calar/"},
     "equalizer": {"en": "/features/music-player-with-equalizer/", "tr": "/tr/ozellikler/ekolayzerli-muzik-calar/"},
+    "about": {"en": "/about/", "tr": "/tr/hakkinda/"},
 }
 LEGAL = {
     "privacy": {
@@ -73,9 +74,10 @@ UI = {
         "cta_skins": "See all 80 skins",
         "updated": "Last updated: " + UPDATED_LONG["en"],
         "footer_nav_label": "Site links",
-        "foot": {"home": "Home", "skins": "All skins", "hub": "Features", "adfree": "Ad-free player",
+        "foot": {"home": "Home", "skins": "All skins", "hub": "Features", "about": "About", "adfree": "Ad-free player",
                  "offline": "Offline player", "equalizer": "Equalizer", "privacy": "Privacy policy",
                  "account": "Account and data deletion", "contact": "Contact"},
+        "by": "By", "updated_label": "Last updated",
     },
     "tr": {
         "skip": "İçeriğe geç",
@@ -91,9 +93,10 @@ UI = {
         "cta_skins": "80 skini gör",
         "updated": "Son güncelleme: " + UPDATED_LONG["tr"],
         "footer_nav_label": "Site bağlantıları",
-        "foot": {"home": "Ana sayfa", "skins": "Tüm skinler", "hub": "Özellikler", "adfree": "Reklamsız çalar",
+        "foot": {"home": "Ana sayfa", "skins": "Tüm skinler", "hub": "Özellikler", "about": "Hakkında", "adfree": "Reklamsız çalar",
                  "offline": "Çevrimdışı çalar", "equalizer": "Ekolayzer", "privacy": "Gizlilik politikası",
                  "account": "Hesap ve veri silme", "contact": "İletişim"},
+        "by": "Yazan", "updated_label": "Son güncelleme",
     },
 }
 
@@ -103,14 +106,16 @@ TEASERS = {
     "adfree": {"en": ("Ad-free music player", "No ads on any screen."), "tr": ("Reklamsız müzik çalar", "Hiçbir ekranda reklam yok.")},
     "offline": {"en": ("Offline music player", "Your own music, no connection needed."), "tr": ("Çevrimdışı müzik çalar", "Kendi müziğiniz, bağlantı gerekmez.")},
     "equalizer": {"en": ("Music player with equalizer", "5 bands, 17 presets."), "tr": ("Ekolayzerli müzik çalar", "5 bant, 17 hazır ayar.")},
+    "about": {"en": ("About Soniform", "Who makes it and how it is funded."), "tr": ("Soniform hakkında", "Kimin yaptığı ve nasıl ayakta durduğu.")},
 }
 RELATED = {
-    "home": ["hub", "adfree", "offline", "equalizer"],
+    "home": ["about", "hub", "adfree", "equalizer"],
     "hub": ["adfree", "offline", "equalizer", "skins"],
-    "adfree": ["offline", "equalizer", "skins"],
-    "offline": ["adfree", "equalizer", "skins"],
-    "equalizer": ["adfree", "offline", "skins"],
+    "adfree": ["offline", "equalizer", "skins", "about"],
+    "offline": ["adfree", "equalizer", "skins", "about"],
+    "equalizer": ["adfree", "offline", "skins", "about"],
     "skins": ["hub", "adfree", "offline", "equalizer"],
+    "about": ["hub", "skins", "adfree", "equalizer"],
 }
 
 CATALOGUE = {
@@ -199,6 +204,53 @@ HUB = {
             ("Sessiz ve gizli çalışmak üzere",
              "<p>Çalar ücretsizdir ve hiçbir ekranında reklam yoktur. Soniform'un masrafını reklamlar değil, isteğe bağlı skinler ve Soniform Premium aboneliği karşılar. Uygulamada analitik ya da çökme raporlama SDK'sı bulunmaz; müzikleriniz, çalma listeleriniz ve dosya yollarınız telefonunuzda kalır.</p>"
              "<p>Aşağıda her tercihin ayrıntısı var: <a href=\"/tr/ozellikler/reklamsiz-muzik-calar/\">reklamsız çalar</a>, <a href=\"/tr/ozellikler/cevrimdisi-muzik-calar/\">çevrimdışı çalar</a> ve <a href=\"/tr/ozellikler/ekolayzerli-muzik-calar/\">5 bantlı ekolayzer</a>.</p>"),
+        ],
+    },
+}
+
+ABOUT = {
+    "en": {
+        "title": "About Soniform and Ercan Labs",
+        "description": "Who makes Soniform, why the player has 80 skins, how Android purchases and this website are handled, and how to reach Ercan Labs.",
+        "og_alt": "About Soniform and Ercan Labs",
+        "h1": "About Soniform",
+        "lead": "Soniform is a music player made by Ercan Labs, the software studio of Bahattin Ercan. This page says who is behind it, how it is funded and how to get in touch.",
+        "crumb": "About",
+        "sections": [
+            ("Who makes Soniform",
+             "<p>Soniform is designed and built by <strong>Ercan Labs</strong>, the software studio of Bahattin Ercan. The app, the market server that verifies Google Play purchases and this website are developed together; public project pages are at <a href=\"https://github.com/bahattinercan\" rel=\"me\">github.com/bahattinercan</a>.</p>"),
+            ("Why 80 skins",
+             "<p>Soniform started from one question: what if a music player did not settle on one look with a few colour themes, but offered a different interface for every mood? Each of the 80 skins has its own layout, typography, palette, emblem and artwork drawn in code, all over a single audio engine. The six original interfaces came first; 73 paid premium skins and the free Six Lights group skin followed, in 15 collections.</p>"
+             "<p>Every skin redraws the player, the library and the playlists in its own style. The equalizer stays one shared screen that takes its colours from the active skin.</p>"),
+            ("Free to play, paid to customise",
+             "<p>Soniform shows no ads and charges nothing to play music. It is funded by optional purchases: the 73 premium skins, sold one at a time, and the Soniform Premium subscription, which opens every premium skin while it is active. Google Play handles payment and shows prices in your currency; the Soniform server verifies each purchase so your skins can be restored on a new device.</p>"
+             "<p>Listening needs no account, and the app bundles no analytics or crash-reporting SDKs. Your music, playlists, favourites and file paths stay on your phone.</p>"),
+            ("How this website works",
+             "<p>This site is plain HTML, CSS and JavaScript served by GitHub Pages. There is no build step at runtime, and no cookie banner because there are no cookies or analytics scripts. The catalogue of 80 skins is generated from the app's own catalogue data, so names, taglines, tiers and counts stay in step with the app. Each URL has one fixed language: English at the root and Turkish under /tr/.</p>"),
+            ("Status and contact",
+             "<p>As of 24 December 2026 the Android release is being prepared for Google Play and has no public listing yet. A Windows version with a wide-window interface is in development, and there is no iOS announcement. For questions, corrections, press or review requests, write to <a href=\"mailto:bahattin.ercan.job@gmail.com\">bahattin.ercan.job@gmail.com</a>.</p>"),
+        ],
+    },
+    "tr": {
+        "title": "Soniform ve Ercan Labs hakkında",
+        "description": "Soniform'u kimin yaptığı, oyuncunun neden 80 skini olduğu, Android satın alımlarının ve bu sitenin nasıl yürüdüğü ve Ercan Labs'e nasıl ulaşılacağı.",
+        "og_alt": "Soniform ve Ercan Labs hakkında",
+        "h1": "Soniform hakkında",
+        "lead": "Soniform, Bahattin Ercan'ın yazılım stüdyosu Ercan Labs tarafından yapılan bir müzik çalar. Bu sayfa arkasında kimin olduğunu, uygulamanın nasıl ayakta durduğunu ve nasıl iletişim kuracağınızı anlatır.",
+        "crumb": "Hakkında",
+        "sections": [
+            ("Soniform'u kim yapıyor?",
+             "<p>Soniform'u <strong>Ercan Labs</strong>, yani Bahattin Ercan'ın yazılım stüdyosu tasarlayıp geliştiriyor. Uygulama, Google Play satın alımlarını doğrulayan pazar sunucusu ve bu web sitesi birlikte geliştiriliyor; herkese açık proje sayfaları <a href=\"https://github.com/bahattinercan\" rel=\"me\">github.com/bahattinercan</a> adresinde.</p>"),
+            ("Neden 80 skin?",
+             "<p>Soniform tek bir görünüşe ve birkaç renk temasına razı olmak yerine her ruh haline ayrı bir arayüz verme fikriyle başladı. 80 skinin her birinin kendi yerleşimi, yazı tipi, paleti, amblemi ve kodla çizilmiş görsel dili var; hepsi tek bir ses motorunun üzerinde duruyor. Önce altı orijinal arayüz çıktı; ardından 15 koleksiyonda 73 ücretli premium skin ile ücretsiz Six Lights grup skini geldi.</p>"
+             "<p>Her skin çaları, kütüphaneyi ve çalma listelerini kendi üslubuyla yeniden çizer. Ekolayzer ise renklerini aktif skinden alan tek bir ortak ekran olarak kalır.</p>"),
+            ("Dinlemek ücretsiz, süslemek ücretli",
+             "<p>Soniform reklam göstermez ve müzik dinlemek için ücret istemez. Masrafını isteğe bağlı satın alımlar karşılar: tek tek satılan 73 premium skin ile abonelik sürdükçe bütün premium skinleri açan Soniform Premium. Ödemeyi Google Play alır, fiyatları kendi para biriminizde gösterir; Soniform sunucusu her satın alımı doğrular, böylece skinleriniz yeni bir cihazda geri yüklenebilir.</p>"
+             "<p>Dinlemek için hesap gerekmez; uygulamada analitik ya da çökme raporlama SDK'sı yoktur. Müzikleriniz, çalma listeleriniz, favorileriniz ve dosya yollarınız telefonunuzda kalır.</p>"),
+            ("Bu web sitesi nasıl çalışır?",
+             "<p>Site düz HTML, CSS ve JavaScript ile yazıldı ve GitHub Pages üzerinde yayınlanıyor. Çalışma anında derleme adımı yok; çerez ya da analitik betiği olmadığı için çerez bildirimi de yok. 80 skinlik katalog uygulamanın kendi katalog verisinden üretilir; adlar, sloganlar, ücretsiz/premium ayrımı ve sayılar uygulamayla aynı kalır. Her adresin tek bir sabit dili vardır: İngilizce kökte, Türkçe /tr/ altında.</p>"),
+            ("Durum ve iletişim",
+             "<p>24 Aralık 2026 itibarıyla Android sürümü Google Play için hazırlanıyor ve henüz herkese açık bir ilan yok. Geniş pencereli bir arayüz sunan Windows sürümü geliştiriliyor; iOS için bir duyuru bulunmuyor. Soru, düzeltme, basın veya inceleme talepleri için <a href=\"mailto:bahattin.ercan.job@gmail.com\">bahattin.ercan.job@gmail.com</a> adresine yazabilirsiniz.</p>"),
         ],
     },
 }
@@ -559,7 +611,9 @@ def org_node() -> dict:
         "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/icon-512.png", "width": 512, "height": 512},
         "email": CONTACT,
         "contactPoint": [{"@type": "ContactPoint", "contactType": "customer support", "email": CONTACT, "availableLanguage": ["en", "tr"]}],
-        "founder": {"@type": "Person", "name": "Bahattin Ercan", "url": "https://github.com/bahattinercan"},
+        "sameAs": ["https://github.com/bahattinercan"],
+        "founder": {"@type": "Person", "@id": SITE + "/#founder", "name": "Bahattin Ercan",
+                    "url": "https://github.com/bahattinercan", "sameAs": ["https://github.com/bahattinercan"]},
     }
 
 
@@ -601,7 +655,7 @@ def webpage_node(path: str, lang: str, title: str, description: str, page_type: 
         "description": description, "inLanguage": lang, "isPartOf": {"@id": SITE + "/#website"},
         "about": {"@id": SITE + "/#app"}, "dateModified": LAST_UPDATED,
         "primaryImageOfPage": {"@type": "ImageObject", "url": OG_IMAGE},
-        "publisher": {"@id": SITE + "/#organization"},
+        "publisher": {"@id": SITE + "/#organization"}, "author": {"@id": SITE + "/#organization"},
     }
     if extra:
         node.update(extra)
@@ -739,7 +793,7 @@ def footer_html(lang: str) -> str:
     foot = ui["foot"]
     primary = "".join(
         f'<li><a href="{PATHS[k][lang]}">{foot[k]}</a></li>'
-        for k in ("home", "skins", "hub", "adfree", "offline", "equalizer")
+        for k in ("home", "skins", "hub", "about", "adfree", "offline", "equalizer")
     )
     suffix = "?lang=tr" if lang == "tr" else ""
     legal_links = [
@@ -757,6 +811,14 @@ def footer_html(lang: str) -> str:
         f'      <p class="updated">© 2026 Ercan Labs · {ui["updated"]}</p>\n    </div>\n'
         f'    <nav class="foot-nav" aria-label="{ui["footer_nav_label"]}">\n'
         f'      <ul>{primary}</ul>\n      <ul>{legal_html}</ul>\n    </nav>\n  </div>\n</footer>'
+    )
+
+
+def byline_html(lang: str) -> str:
+    ui = UI[lang]
+    return (
+        f'<p class="byline">{ui["by"]}: <a href="{PATHS["about"][lang]}">Ercan Labs</a>'
+        f' · {ui["updated_label"]}: <time datetime="{LAST_UPDATED}">{UPDATED_LONG[lang]}</time></p>'
     )
 
 
@@ -858,6 +920,7 @@ def catalog_page(catalogue: list[dict], lang: str) -> tuple[str, list[dict]]:
         "      " + crumbs_html(lang, [(ui["home"], home), (data["crumb"], "")]),
         f'      <h1>{html.escape(data["h1"])}</h1>',
         f'      <p class="lead">{html.escape(data["lead"])}</p>',
+        "      " + byline_html(lang),
         "    </div>",
         "  </header>",
         f'  <section class="page-section" aria-label="{esc(data["crumb"])}">',
@@ -902,6 +965,7 @@ def feature_body(key: str, lang: str) -> tuple[str, list[tuple[str, str]]]:
         "        " + crumbs_html(lang, trail),
         f'        <h1>{html.escape(data["h1"])}</h1>',
         f'        <p class="lead">{html.escape(data["lead"])}</p>',
+        "        " + byline_html(lang),
         '        <div class="cta"><a class="btn" href="' + PATHS["skins"][lang] + '">' + ui["cta_skins"] + '</a>'
         f'<p class="status">{ui["status"]}</p></div>',
         "      </div>",
@@ -946,6 +1010,7 @@ def hub_body(lang: str) -> str:
         "      " + crumbs_html(lang, [(ui["home"], home), (data["crumb"], "")]),
         f'      <h1>{html.escape(data["h1"])}</h1>',
         f'      <p class="lead">{html.escape(data["lead"])}</p>',
+        "      " + byline_html(lang),
         "    </div>",
         "  </header>",
         '  <section class="page-section">',
@@ -959,6 +1024,31 @@ def hub_body(lang: str) -> str:
         "    </div>",
         "  </section>",
         related_html("hub", lang),
+        "</main>",
+    ])
+
+
+def about_body(lang: str) -> str:
+    data = ABOUT[lang]
+    ui = UI[lang]
+    home = PATHS["home"][lang]
+    sections = "\n".join(f"        <h2>{html.escape(heading)}</h2>\n        {html_body}" for heading, html_body in data["sections"])
+    return "\n".join([
+        '<main id="main">',
+        '  <header class="page-head">',
+        '    <div class="wrap">',
+        "      " + crumbs_html(lang, [(ui["home"], home), (data["crumb"], "")]),
+        f'      <h1>{html.escape(data["h1"])}</h1>',
+        f'      <p class="lead">{html.escape(data["lead"])}</p>',
+        "      " + byline_html(lang),
+        "    </div>",
+        "  </header>",
+        '  <section class="page-section">',
+        '    <div class="wrap prose">',
+        sections,
+        "    </div>",
+        "  </section>",
+        related_html("about", lang),
         "</main>",
     ])
 
@@ -1068,7 +1158,7 @@ def llms_files(catalogue: list[dict], faqs: dict[str, list[tuple[str, str]]]) ->
         "widgets for most skins; nine languages including English and Turkish.",
         "- Privacy: music, playlists, favourites and settings stay on the device. Soniform does not upload music, library or file "
         "paths, shows no ads and bundles no analytics SDKs.",
-        f"- Maker: Ercan Labs. Contact: {CONTACT}.", "",
+        f"- Maker: Ercan Labs, the software studio of Bahattin Ercan (https://github.com/bahattinercan). Contact: {CONTACT}.", "",
         "## Pages", "",
         f"- [Home (English)]({SITE}/): overview, the 80-skin preview and questions",
         f"- [Ana sayfa (Türkçe)]({SITE}/tr/): Türkçe genel bakış, 80 skin önizlemesi ve sorular",
@@ -1078,6 +1168,7 @@ def llms_files(catalogue: list[dict], faqs: dict[str, list[tuple[str, str]]]) ->
         f"- [Ad-free music player]({SITE}{PATHS['adfree']['en']}) · [Reklamsız müzik çalar]({SITE}{PATHS['adfree']['tr']})",
         f"- [Offline music player]({SITE}{PATHS['offline']['en']}) · [Çevrimdışı müzik çalar]({SITE}{PATHS['offline']['tr']})",
         f"- [Music player with equalizer]({SITE}{PATHS['equalizer']['en']}) · [Ekolayzerli müzik çalar]({SITE}{PATHS['equalizer']['tr']})",
+        f"- [About Soniform]({SITE}{PATHS['about']['en']}) · [Soniform hakkında]({SITE}{PATHS['about']['tr']}): who makes it, why 80 skins, how it is funded and how this site works",
         f"- [Privacy policy]({SITE}{LEGAL['privacy']['path']}) · [Account and data deletion]({SITE}{LEGAL['account']['path']})", "",
         "## Optional", "",
         f"- [Full fact sheet]({SITE}/llms-full.txt): every skin by collection, the landing questions and answers in English and Turkish", "",
@@ -1100,6 +1191,10 @@ def llms_files(catalogue: list[dict], faqs: dict[str, list[tuple[str, str]]]) ->
     full += ["## Ana sayfa soruları ve cevapları (Türkçe)", ""]
     for q, a in faqs["tr"]:
         full += [f"**{q}** {a}", ""]
+    full += ["## About", "",
+             f"- [About Soniform]({SITE}{PATHS['about']['en']}): Ercan Labs is the software studio of Bahattin Ercan; 80 skins are drawn in code over one audio engine; the player is free to play and funded by optional skins and Soniform Premium; this site runs no analytics.",
+             f"- [Soniform hakkında]({SITE}{PATHS['about']['tr']}): aynı bilgiler Türkçe.",
+             ""]
     full += ["## Legal", "",
              f"- [Privacy policy]({SITE}{LEGAL['privacy']['path']}): how Soniform handles information, on-device data, sign-in, purchases and retention.",
              f"- [Account and data deletion]({SITE}{LEGAL['account']['path']}): how to delete the account and download a copy of the data.",
@@ -1177,6 +1272,18 @@ def build(app: Path) -> dict[Path, str]:
                 faq_node(path, lang, pairs),
             ]
             write(key, lang, data, schema, body)
+
+    # About pages
+    for lang in ("en", "tr"):
+        data = ABOUT[lang]
+        path = PATHS["about"][lang]
+        schema = [
+            webpage_node(path, lang, data["title"], data["description"], "AboutPage",
+                         {"about": {"@id": SITE + "/#organization"},
+                          "mainEntity": {"@id": SITE + "/#organization"}}),
+            breadcrumb_node(path, [(UI[lang]["home"], PATHS["home"][lang]), (data["crumb"], path)]),
+        ]
+        write("about", lang, data, schema, about_body(lang))
 
     # Schema blocks only inside the hand-written legal pages.
     for legal in LEGAL.values():

@@ -148,7 +148,7 @@ class Gate:
 
             # Assets and text hygiene
             self.ok(all("alt=" in tag for tag in re.findall(r"<img\b[^>]*>", page)), f"{url}: an img has no alt attribute")
-            generated = url.startswith(("/tr/", "/skins/", "/features/"))
+            generated = url.startswith(("/tr/", "/skins/", "/features/", "/about/"))
             if generated:
                 self.ok("data-tr" not in page, f"{url}: generated page still has data-tr attributes")
             contacts = re.findall(r"<a\b[^>]*\bdata-contact\b[^>]*>", page)
@@ -175,6 +175,7 @@ class Gate:
                 "catalog": {"Organization", "WebSite", "CollectionPage", "ItemList", "BreadcrumbList"},
                 "hub": {"Organization", "WebSite", "WebPage", "BreadcrumbList"},
                 "feature": {"Organization", "WebSite", "WebPage", "BreadcrumbList", "FAQPage"},
+                "about": {"Organization", "WebSite", "AboutPage", "BreadcrumbList"},
                 "legal": {"Organization", "WebSite", "WebPage", "BreadcrumbList"},
             }[kind]
             self.ok(required <= types, f"{url}: JSON-LD missing {sorted(required - types)}")
@@ -257,6 +258,8 @@ class Gate:
             return "hub"
         if url.startswith(("/features/", "/tr/ozellikler/")):
             return "feature"
+        if url in ("/about/", "/tr/hakkinda/"):
+            return "about"
         return "legal"
 
     def check_sitemap(self, urls) -> dict[str, dict[str, str]]:
