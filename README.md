@@ -14,7 +14,7 @@
 
 ## English
 
-The public website for **Soniform**, a multi-skin music player with one audio engine and 47 completely different interfaces. The app lives in [`soniform-mobile`](https://github.com/bahattinercan/soniform-mobile); its market API lives in [`soniform-backend`](https://github.com/bahattinercan/soniform-backend).
+The public website for **Soniform**, a multi-skin music player with one audio engine and 80 completely different interfaces. The app lives in [`soniform-mobile`](https://github.com/bahattinercan/soniform-mobile); its market API lives in [`soniform-backend`](https://github.com/bahattinercan/soniform-backend).
 
 The site is published at <https://soniform.com.tr/> on GitHub Pages.
 
@@ -22,17 +22,25 @@ The site is published at <https://soniform.com.tr/> on GitHub Pages.
 
 | Path | Purpose |
 |---|---|
-| `/` | Landing page that can wear six of the app's skins: skin player, 47-skin catalogue with filters, features, Windows preview, pricing, FAQ |
-| `/privacy/` | Privacy policy (required for the Google Play listing) |
-| `/account-deletion/` | How to delete an account and export data (required by Google Play) |
+| `/` | English landing that can wear six of the app's skins: skin player, 80-skin preview with filters, features, Windows preview, pricing, FAQ |
+| `/tr/` | Turkish landing, generated from the English one (one static language per URL, `hreflang` en/tr/x-default) |
+| `/skins/`, `/tr/skinler/` | Full catalogue: 80 skins in 15 collections, free/premium badges, links to the six try-on skins |
+| `/features/`, `/tr/ozellikler/` | Features hub |
+| `/features/ad-free-music-player/`, `/tr/ozellikler/reklamsiz-muzik-calar/` | Ad-free feature page |
+| `/features/offline-music-player/`, `/tr/ozellikler/cevrimdisi-muzik-calar/` | Offline playback feature page |
+| `/features/music-player-with-equalizer/`, `/tr/ozellikler/ekolayzerli-muzik-calar/` | 5-band equalizer feature page |
+| `/privacy/` | Privacy policy, both languages inline (required for the Google Play listing) |
+| `/account-deletion/` | Account deletion and data export steps, both languages inline |
+| `/404.html` | Bilingual not-found page, `noindex` |
 
 ### Highlights
 
-- Plain HTML, CSS and JavaScript. No build step, no npm dependencies.
-- English and Turkish with a language switch; the choice is remembered (`?lang=tr` also works).
-- Six complete looks taken from the app: Brushed Steel, Xerox Punk, Neon Grid, Cassette Kid, Match Day and Phosphor CRT. `?skin=neon_grid` links to one.
+- Plain HTML, CSS and JavaScript. No build step for publishing, no npm dependencies; maintainer tools are Python standard library only.
+- English at `/`, Turkish at `/tr/` (and translated URLs for the other pages), with `hreflang` alternates in the head and in `sitemap.xml`. The legal pages carry both languages inline and remember the choice; `?lang=tr` also works.
+- Six complete looks taken from the app: Brushed Steel, Xerox Punk, Neon Grid, Cassette Kid, Match Day and Phosphor CRT. `?skin=neon_grid` links to one, on the landing and on the generated pages.
 - Responsive from 320 px to wide desktop, keyboard and reduced-motion friendly, readable without JavaScript.
-- App screens are lazy-loaded WebP; fonts are self-hosted subsets, loaded only for the skin in use.
+- App screens are lazy-loaded WebP; fonts are self-hosted subsets, loaded only for the skin in use, with static preloads for the default skin.
+- Search and AI readiness: full Open Graph/Twitter set, JSON-LD `@graph` on every page (Organization, WebSite, MobileApplication, WebPage/CollectionPage, BreadcrumbList, FAQPage), `llms.txt` and `llms-full.txt`, a sitemap with alternates, and a `robots.txt` that names the allowed search/AI answer bots and disallows training-only crawlers.
 
 ### Run locally
 
@@ -44,39 +52,51 @@ python -m http.server 4200
 ### Project layout
 
 ```
-index.html               landing page (English copy; Turkish beside it in data-tr attributes)
-privacy/index.html       privacy policy, both languages inline
-account-deletion/        account and data deletion, both languages inline
-assets/css/site.css      structure and components
-assets/css/skins.css     the six site skins: variables, materials, hero layouts
-assets/js/site.js        language, skin switching, catalogue filters
-assets/img/screens/      app screens, one player screen per skin (generated)
-assets/img/art/          key art for the six site skins (generated)
-assets/fonts/            WOFF2 subsets and their licenses (generated)
-tools/sync_app_assets.py copies all of the above from ../soniform-mobile
+index.html                  English landing (Turkish beside it in data-tr attributes)
+tr/, skins/, features/      generated pages (tools/build_pages.py); do not edit by hand
+privacy/index.html          privacy policy, both languages inline
+account-deletion/           account and data deletion, both languages inline
+404.html                    generated not-found page
+sitemap.xml, llms.txt,
+llms-full.txt               generated by tools/build_pages.py
+robots.txt                  crawler policy
+site.webmanifest            icons and theme colour
+assets/css/site.css         structure and components
+assets/css/skins.css        the six site skins: variables, materials, hero layouts
+assets/js/head.js           picks the saved or requested skin before first paint
+assets/js/site.js           skin switching, catalogue filters, legal-page language toggle, contact links
+assets/img/screens/         app screens (generated)
+assets/img/art/             key art for the six site skins (generated)
+assets/fonts/               WOFF2 subsets and their licenses (generated)
+tools/sync_app_assets.py    mirrors catalogue, screens and fonts from ../soniform-mobile
+tools/build_pages.py        builds the Turkish landing, catalogue, feature pages, schema, sitemap, llms files
+tools/seo_gate.py           SEO and AI-readiness gate
+docs/seo/                   baseline, keyword notes, results
 ```
 
 ### Keeping it in sync with the app
 
-- Skin list, collections and free/premium split mirror `soniform-mobile/lib/skins/bands.dart` and `market_catalog.dart`. After a change in the app, run `python tools/sync_app_assets.py`; `--check` reports drift without changing anything.
+- Skin list, collections and free/premium split mirror `soniform-mobile/lib/skins/bands.dart` and `market_catalog.dart`. After a change in the app, run `python tools/sync_app_assets.py --screens` (or the full sync for fonts too), then `python tools/build_pages.py`. Both `--check` modes report drift without changing anything.
 - The privacy text mirrors `soniform-mobile/docs/release/privacy-policy.md`.
+- Gates before committing: `python tools/sync_app_assets.py --check`, `python tools/build_pages.py --check`, `python tools/seo_gate.py`.
 
 ### Before publishing
 
-- [x] `CONTACT_EMAIL` in `assets/js/site.js` matches the app's feedback address.
+- [x] `CONTACT_EMAIL` in `assets/js/site.js` matches the app's feedback address, and every contact link is a real `mailto:` in the HTML.
 - [ ] Re-check the privacy policy against the release build and the Play Data safety form (including the record-audio permission) before submission.
 - [x] The deletion page and the privacy rights list describe the in-app Download my data action (`GET /v1/me/export`) and the automatic Google re-authentication on delete. Re-check both when the account screen or `/v1/me/*` routes change.
 - [ ] Optionally state the server-log retention period on the privacy page.
-- [x] Canonical URLs, `sitemap.xml`, the sitemap line in `robots.txt` and `CNAME` are set for <https://soniform.com.tr/>.
-- [ ] Add the Google Play link once the listing is live.
+- [x] Canonical URLs, generated `sitemap.xml` (14 URLs with alternates), the sitemap line in `robots.txt` and `CNAME` are set for <https://soniform.com.tr/>.
+- [ ] Add the Google Play link once the listing is live (footer, landing CTA, `installUrl`/`sameAs` in `tools/build_pages.py`).
+- [ ] Add the Search Console and Bing Webmaster Tools verification meta tags to the head of `index.html` and submit the sitemap (see `docs/seo/results-2026-12-24.md`).
 
-See [`AGENTS.md`](AGENTS.md) for contributor conventions.
+See [`AGENTS.md`](AGENTS.md) for contributor conventions and [`docs/seo/`](docs/seo/README.md) for the search and AI visibility notes.
 
 ---
 
 ## Türkçe
 
-**Soniform**'un herkese açık web sitesi. Soniform, tek ses motoru üzerine kurulu 47 tamamen farklı arayüze sahip çok skinli bir müzik çalardır. Uygulama [`soniform-mobile`](https://github.com/bahattinercan/soniform-mobile), pazar API'si [`soniform-backend`](https://github.com/bahattinercan/soniform-backend) reposundadır.
+**Soniform**'un herkese açık web sitesi. Soniform, tek ses motoru üzerine kurulu 80 tamamen farklı arayüze sahip çok skinli bir müzik çalardır. Uygulama [`soniform-mobile`](https://github.com/bahattinercan/soniform-mobile), pazar API'si [`soniform-backend`](https://github.com/bahattinercan/soniform-backend) reposundadır.
 
 Site <https://soniform.com.tr/> adresinde GitHub Pages üzerinde yayınlanır.
 
@@ -84,17 +104,25 @@ Site <https://soniform.com.tr/> adresinde GitHub Pages üzerinde yayınlanır.
 
 | Yol | Amaç |
 |---|---|
-| `/` | Uygulamanın altı skinine bürünebilen tanıtım sayfası: skin çalar, filtreli 47 skinlik katalog, özellikler, Windows önizlemesi, fiyatlar, SSS |
-| `/privacy/` | Gizlilik politikası (Google Play kaydı için gerekli) |
-| `/account-deletion/` | Hesap silme ve veri dışa aktarma adımları (Google Play için gerekli) |
+| `/` | Uygulamanın altı skinine bürünebilen İngilizce tanıtım sayfası: skin çalar, filtreli 80 skinlik önizleme, özellikler, Windows önizlemesi, fiyatlar, SSS |
+| `/tr/` | İngilizce sayfadan üretilen Türkçe tanıtım sayfası (URL başına tek statik dil, `hreflang` en/tr/x-default) |
+| `/skins/`, `/tr/skinler/` | Tam katalog: 15 koleksiyonda 80 skin, ücretsiz/premium rozetleri, denenen altı skine bağlantılar |
+| `/features/`, `/tr/ozellikler/` | Özellikler merkezi |
+| `/features/ad-free-music-player/`, `/tr/ozellikler/reklamsiz-muzik-calar/` | Reklamsız çalar sayfası |
+| `/features/offline-music-player/`, `/tr/ozellikler/cevrimdisi-muzik-calar/` | Çevrimdışı çalma sayfası |
+| `/features/music-player-with-equalizer/`, `/tr/ozellikler/ekolayzerli-muzik-calar/` | 5 bantlı ekolayzer sayfası |
+| `/privacy/` | Gizlilik politikası, iki dil de sayfada (Google Play kaydı için gerekli) |
+| `/account-deletion/` | Hesap silme ve veri dışa aktarma adımları, iki dil de sayfada |
+| `/404.html` | İki dilli sayfa bulunamadı sayfası, `noindex` |
 
 ### Öne çıkanlar
 
-- Düz HTML, CSS ve JavaScript. Derleme adımı ve npm bağımlılığı yok.
-- Dil düğmesiyle İngilizce ve Türkçe; seçim hatırlanır (`?lang=tr` de çalışır).
-- Uygulamadan alınan altı eksiksiz görünüm: Brushed Steel, Xerox Punk, Neon Grid, Cassette Kid, Match Day ve Phosphor CRT. `?skin=neon_grid` ile birine bağlantı verilebilir.
+- Düz HTML, CSS ve JavaScript. Yayın için derleme adımı ve npm bağımlılığı yok; bakım araçları yalnızca Python standart kütüphanesi kullanır.
+- İngilizce `/` adresinde, Türkçe `/tr/` adresinde (diğer sayfaların çevrilmiş URL'lerinde); `hreflang` alternatifleri hem sayfa başında hem `sitemap.xml` içinde. Hukuki sayfalar iki dili de taşır ve seçimi hatırlar; `?lang=tr` de çalışır.
+- Uygulamadan alınan altı eksiksiz görünüm: Brushed Steel, Xerox Punk, Neon Grid, Cassette Kid, Match Day ve Phosphor CRT. `?skin=neon_grid` ile birine bağlantı verilebilir; üretilen sayfalar da bu skini giyer.
 - 320 px'ten geniş masaüstüne duyarlı yerleşim, klavye ve azaltılmış hareket desteği. JavaScript olmadan da okunur.
-- Uygulama ekranları tembel yüklenen WebP. Fontlar sitede barınır ve yalnızca kullanılan skin için yüklenir.
+- Uygulama ekranları tembel yüklenen WebP. Fontlar sitede barınır ve yalnızca kullanılan skin için yüklenir; varsayılan skinin fontları statik olarak önceden yüklenir.
+- Arama ve yapay zekâ için: eksiksiz Open Graph/Twitter seti, her sayfada JSON-LD `@graph` (Organization, WebSite, MobileApplication, WebPage/CollectionPage, BreadcrumbList, FAQPage), `llms.txt` ve `llms-full.txt`, alternatifleri taşıyan site haritası ve izin verilen arama/AI yanıt botlarını adıyla sayıp yalnız eğitim amaçlı tarayıcıları engelleyen `robots.txt`.
 
 ### Yerelde çalıştırma
 
@@ -106,30 +134,42 @@ python -m http.server 4200
 ### Proje yapısı
 
 ```
-index.html               tanıtım sayfası (İngilizce metin; Türkçesi data-tr özniteliklerinde)
-privacy/index.html       gizlilik politikası, iki dil de sayfada
-account-deletion/        hesap ve veri silme, iki dil de sayfada
-assets/css/site.css      yapı ve bileşenler
-assets/css/skins.css     altı site skini: değişkenler, malzeme, hero yerleşimi
-assets/js/site.js        dil, skin değiştirme, katalog filtreleri
-assets/img/screens/      uygulama ekranları, skin başına bir çalar ekranı (üretilir)
-assets/img/art/          altı site skininin kapak görselleri (üretilir)
-assets/fonts/            WOFF2 alt kümeleri ve lisansları (üretilir)
-tools/sync_app_assets.py bunları ../soniform-mobile içinden kopyalar
+index.html                  İngilizce tanıtım sayfası (Türkçesi data-tr özniteliklerinde)
+tr/, skins/, features/      üretilen sayfalar (tools/build_pages.py); elle düzenlenmez
+privacy/index.html          gizlilik politikası, iki dil de sayfada
+account-deletion/           hesap ve veri silme, iki dil de sayfada
+404.html                    üretilen bulunamadı sayfası
+sitemap.xml, llms.txt,
+llms-full.txt               tools/build_pages.py üretir
+robots.txt                  tarayıcı politikası
+site.webmanifest            simgeler ve tema rengi
+assets/css/site.css         yapı ve bileşenler
+assets/css/skins.css        altı site skini: değişkenler, malzeme, hero yerleşimi
+assets/js/head.js           kayıtlı ya da istenen skini ilk boyamadan önce seçer
+assets/js/site.js           skin değiştirme, katalog filtreleri, hukuki sayfa dil düğmesi, iletişim bağlantıları
+assets/img/screens/         uygulama ekranları (üretilir)
+assets/img/art/             altı site skininin kapak görselleri (üretilir)
+assets/fonts/               WOFF2 alt kümeleri ve lisansları (üretilir)
+tools/sync_app_assets.py    katalog, ekran ve fontları ../soniform-mobile içinden yansıtır
+tools/build_pages.py        Türkçe tanıtımı, kataloğu, özellik sayfalarını, şemayı, site haritasını, llms dosyalarını üretir
+tools/seo_gate.py           SEO ve yapay zekâ hazırlık kapısı
+docs/seo/                   başlangıç ölçümü, anahtar kelime notları, sonuçlar
 ```
 
 ### Uygulamayla senkron tutma
 
-- Skin listesi, koleksiyonlar ve ücretsiz/premium ayrımı `soniform-mobile/lib/skins/bands.dart` ve `market_catalog.dart` dosyalarını yansıtır. Uygulama değişince `python tools/sync_app_assets.py` çalıştırın. `--check` hiçbir şeyi değiştirmeden farkları bildirir.
+- Skin listesi, koleksiyonlar ve ücretsiz/premium ayrımı `soniform-mobile/lib/skins/bands.dart` ve `market_catalog.dart` dosyalarını yansıtır. Uygulama değişince `python tools/sync_app_assets.py --screens` (fontlar için tam senkron) ardından `python tools/build_pages.py` çalıştırın. İki aracın da `--check` kipi hiçbir şeyi değiştirmeden farkları bildirir.
 - Gizlilik metni `soniform-mobile/docs/release/privacy-policy.md` dosyasını yansıtır.
+- Commit öncesi kapılar: `python tools/sync_app_assets.py --check`, `python tools/build_pages.py --check`, `python tools/seo_gate.py`.
 
 ### Yayından önce
 
-- [x] `assets/js/site.js` içindeki `CONTACT_EMAIL`, uygulamanın geri bildirim adresiyle aynıdır.
+- [x] `assets/js/site.js` içindeki `CONTACT_EMAIL`, uygulamanın geri bildirim adresiyle aynıdır ve her iletişim bağlantısı HTML içinde gerçek bir `mailto:` bağlantısıdır.
 - [ ] Göndermeden önce gizlilik politikasını yayın sürümü ve Play Data safety formuyla (ses kaydı izni dahil) karşılaştırın.
 - [x] Silme sayfası ve gizlilik sayfasındaki haklar listesi, uygulama içi Verilerimi indir eylemini (`GET /v1/me/export`) ve silmede otomatik Google yeniden girişini anlatır. Hesap ekranı veya `/v1/me/*` yolları değişince ikisini de yeniden kontrol edin.
 - [ ] İsterseniz sunucu günlüklerinin saklama süresini gizlilik sayfasına yazın.
-- [x] Canonical URL'ler, `sitemap.xml`, `robots.txt` sitemap satırı ve `CNAME` <https://soniform.com.tr/> için ayarlandı.
-- [ ] Liste yayında olunca Google Play bağlantısını ekleyin.
+- [x] Canonical URL'ler, üretilen `sitemap.xml` (alternatifleriyle 14 URL), `robots.txt` sitemap satırı ve `CNAME` <https://soniform.com.tr/> için ayarlandı.
+- [ ] Liste yayında olunca Google Play bağlantısını ekleyin (alt bilgi, tanıtım düğmesi, `tools/build_pages.py` içinde `installUrl`/`sameAs`).
+- [ ] Search Console ve Bing Webmaster Tools doğrulama meta etiketlerini `index.html` başına ekleyip site haritasını gönderin (bkz. `docs/seo/results-2026-12-24.md`).
 
-Katkı kuralları için [`AGENTS.md`](AGENTS.md) dosyasına bakın.
+Katkı kuralları için [`AGENTS.md`](AGENTS.md), arama ve yapay zekâ görünürlüğü notları için [`docs/seo/`](docs/seo/README.md) dosyasına bakın.
