@@ -1,0 +1,192 @@
+# Soniform: full fact sheet
+
+# Soniform
+
+> Soniform is an ad-free, offline Android music player with 80 hand-built skins in 15 collections. Each skin replaces the whole interface (player, library, playlists and mini player). Playing music is free and needs no account; the app has no ads and no analytics or crash-reporting SDKs.
+
+## Key facts
+
+- What it is: a music player for Android (Google Play release coming soon) that plays the audio files already on the phone. A Windows version is in development with no public download yet; there is no iOS announcement.
+- Price: free to play. 7 skins are free (the six originals and the Six Lights group skin); 73 premium skins are bought one at a time or through the Soniform Premium subscription. Google Play handles payment and prices.
+- Account: optional. Google sign-in is needed only to buy skins or Premium; playback, the library and the free skins work offline without an account.
+- Features: library search by title, artist and album; playlists, favourites and smart lists; a 5-band equalizer on Android with 17 presets and saved presets; internet radio search and favourite stations (HTTPS streams); lyrics from a .lrc or .txt file saved next to the song; sleep timer; playback speed from 0.75x to 2x; strip and card home screen widgets for most skins; nine languages including English and Turkish.
+- Privacy: music, playlists, favourites and settings stay on the device. Soniform does not upload music, library or file paths, shows no ads and bundles no analytics SDKs.
+- Maker: Ercan Labs. Contact: bahattin.ercan.job@gmail.com.
+
+## All skins by collection
+
+### Originals (6)
+The six interfaces the app shipped with. Türkçe: Orijinaller, Uygulamayla gelen altı arayüz.
+- Brushed Steel (brushed_steel): free. Precision playback. Built to rack.
+- Blue Note (blue_note): free. A late-night room for records
+- Xerox Punk (xerox_punk): free. Cut it up. Tape it down. Turn it loud.
+- Neon Grid (neon_grid): free. Signal locked to the horizon
+- Wood Hi-Fi (wood_hifi): free. A calm studio for every track
+- Phosphor CRT (phosphor_crt): free. An oscilloscope lab on phosphor glass
+
+### Print & Paper (5)
+Ink, paper and print marks instead of screens. Türkçe: Baskı ve Kağıt, Ekran yerine mürekkep, kağıt ve baskı izleri.
+- Broadsheet Press (broadsheet_press): premium. Yesterday's news, today's playlist
+- Bodoni Atelier (bodoni_atelier): premium. Season four, side A
+- White Cube (white_cube): premium. An exhibition of one track
+- Admit One (ticket_stub): premium. Backstage access to every track
+- Polaroid Stack (polaroid_stack): premium. Shake it, it's developing
+
+### Hardware (6)
+Physical decks, cartridges and knobs. Türkçe: Donanım, Teypler, kartuşlar ve düğmeler.
+- Reel to Reel (reel_to_reel): premium. Tape is truth
+- Cassette Kid (cassette_kid): premium. Side A, dubbed twice
+- MiniDisc Clear (minidisc_clear): premium. 44 tracks in your pocket
+- DAT Rack (dat_rack): premium. Nineteen inches of order
+- Clock Radio (clock_radio): premium. Wake up to side A
+- Noel (noel_radio): premium. Christmas Eve, lit by a string of lights
+
+### Screens & Systems (6)
+Instruments, consoles and data grids. Türkçe: Ekranlar ve Sistemler, Göstergeler, konsollar ve veri tabloları.
+- Tactical HUD (tactical_hud): premium. Lock on, play
+- Mission Control (mission_control): premium. T-minus one song
+- Apollo Control (apollo_control): premium. Houston, telemetry nominal
+- Git Terminal (git_terminal): premium. One commit per track
+- Dual Pane (dual_pane_commander): premium. A listening room in two channels
+- Grid Sheet (grid_sheet): premium. Every cell is a note
+
+### Signs & Posters (5)
+Type as architecture, color as signage. Türkçe: Tabelalar ve Afişler, Dev harfler ve tabela renkleri.
+- Billboard (billboard_anton): premium. Type is the picture
+- Motel Neon (motel_neon): premium. Vacancy: your track
+- Constructivist (constructivist): premium. Loud diagonals, red blocks
+- Hazard (hazard_industrial): premium. Caution: high volume
+- Pop Comic (pop_comic): premium. Wham! Side A
+
+### Playful & Retro (5)
+Arcades, bubble chrome, sunsets and coastal nights. Türkçe: Eğlenceli ve Retro, Jetonlu oyunlar, parlak krom, gün batımları ve sahil geceleri.
+- Arcade Cabinet (arcade_cabinet): premium. Insert coin for chorus
+- Y2K Holo (holo_y2k): premium. Future 2001, delivered
+- Vaporwave Sun (vaporwave_sun): premium. Mall softness, cassette warmth
+- Aero Glass (aero_glass): premium. Glossy, gaussian, glorious
+- Leonida FM (leonida_fm): premium. Coastline after dark
+
+### Sports (9)
+Every arena, one song at a time. Türkçe: Spor, Her sahada bir şarkı.
+- Match Day (match_day): premium. Ninety minutes under the floodlights
+- First Innings (first_innings): premium. Leather on willow, all afternoon
+- Power Play (power_play): premium. Fresh ice, one red light
+- Blacktop (blacktop): premium. Last light, next bucket wins
+- Match Point (match_point): premium. Long shadows, perfect timing
+- Beach Set (beach_set): premium. Barefoot, sunlit, one more set
+- Lane Four (lane_four): premium. Under the surface, on the clock
+- Club Set (topspin): premium. Heavy spin, flat ink, club night
+- Fourth Down (fourth_down): premium. Leather, lamplight, one more play
+
+### Genres (8)
+Every genre gets a room of its own. Türkçe: Türler, Her türün kendi odası var.
+- Loom Song (loom_song): premium. Every beat, another row
+- Sixteen Pads (sixteen_pads): premium. Chop it, flip it, loop it
+- Iron Hymn (iron_hymn): premium. Heavier than the room
+- Night Dolmuş (night_dolmus): premium. One more song before home
+- Full Score (full_score): premium. Every instrument in one hand
+- Yard Stack (yard_stack): premium. Bass you can lean on
+- Sunrise Terrace (sunrise_terrace): premium. The last track before breakfast
+- Last Bus (last_bus): premium. One more song before the corner
+
+### Plush (5)
+Soft toys with a song in the stuffing. Türkçe: Pelüş, İçi şarkıyla doldurulmuş yumuşak oyuncaklar.
+- Patch Bear (patch_bear): premium. Mended with love, stuffed with songs
+- Claw Prize (claw_prize): premium. One more coin, one more chorus
+- Sleepy Bunny (sleepy_bunny): premium. Lights out, volume low
+- Penguin Globe (penguin_globe): premium. Shake well before listening
+- Octo Laundry (octo_laundry): premium. Eight arms, one clothes line
+
+### Anime (5)
+Hand-painted places from stories of our own. Türkçe: Anime, Kendi hikâyelerimizden elle boyanmış yerler.
+- Last Train Home (last_train_home): premium. Nobody else in the carriage
+- Rooftop Noon (rooftop_noon): premium. Skip class, watch the clouds
+- Star Compact (star_compact): premium. Open it and say the words
+- Hangar Unit (hangar_unit): premium. Cleared for launch at the chorus
+- Lantern Steps (lantern_steps): premium. Something small is following you
+
+### Games (5)
+One more level, one more track. Türkçe: Oyunlar, Bir seviye daha, bir parça daha.
+- Tiny City (tiny_city): premium. Population: everyone listening
+- Pixel Quest (pixel_quest): premium. Press start to continue the album
+- Star Salvo (star_salvo): premium. Dodge everything, hear everything
+- Drift Cup (drift_cup): premium. Three laps, no brakes
+- Manor Key (manor_key): premium. The door closes behind you
+
+### Nature (5)
+Weather, water and stone, drawn as a player. Türkçe: Doğa, Hava, su ve taş, birer çalar olarak çizilmiş.
+- Aurora Lake (aurora_lake): premium. The sky plays first
+- Mushroom Floor (mushroom_floor): premium. Everything grows after rain
+- Deep Glow (deep_glow): premium. Pressure drops, so does the beat
+- Dune Night (dune_night): premium. Follow the ridge until morning
+- Honey Meadow (honey_meadow): premium. Sweet and slightly buzzing
+
+### Instruments & Stages (5)
+The things music is made on. Türkçe: Enstrümanlar ve Sahneler, Müziğin yapıldığı şeyler.
+- Chrome Jukebox (chrome_jukebox): premium. A coin, a button, a slow dance
+- Grand Strings (grand_strings): premium. Eighty-eight ways to start
+- Drum Riser (drum_riser): premium. Count it in
+- Pedal Chain (pedal_chain): premium. Step on it
+- Patch Wall (patch_wall): premium. Everything is connected
+
+### Material & Mono (4)
+One material, one idea. Türkçe: Malzeme ve Mono, Tek malzeme, tek fikir.
+- Vitrine (vitrine_glass): premium. Displayed, not touched
+- Bauhaus Forms (bauhaus_forms): premium. Circle, square, triangle, song
+- Chalkboard (chalkboard): premium. Tonight's set, in chalk
+- Sumi Ink (sumi_ink): premium. One breath, one brush
+
+### Six Lights (1)
+Six voices. One stage. Türkçe: Six Lights, Altı ses, tek sahne.
+- Six Lights (manifest_group): free. Six voices. One stage.
+
+## Landing questions and answers (English)
+
+**Do I need an account to play music?** No. Playback, the library and the free skins need no sign-in and work offline. You sign in only to buy skins or Premium.
+
+**Is my music uploaded?** No. Soniform does not send your music, library, playlists or file paths to its servers.
+
+**Is Soniform free?** Yes. Playing music, the library and the free skins cost nothing and need no account. You only pay if you choose to buy a premium skin or Soniform Premium.
+
+**Does Soniform work offline?** Yes. Playback, playlists, lyrics saved next to the song and the free skins work without a connection. Only radio and the store pages need the internet.
+
+**Which audio files can I play?** Soniform plays the music on your phone, including MP3, FLAC, M4A and Ogg files, and reads their tags and cover art.
+
+**What happens to my skins if I cancel Premium?** Skins you bought one by one stay yours. Skins that were open only through Premium lock again when the subscription ends. The free skins always work.
+
+**Can I restore purchases on a new device?** Yes. Use the restore action in the app with the same Google account.
+
+**Which platforms are supported?** Android comes first, through Google Play. There is no iOS announcement yet.
+
+**Is there a Windows version?** It is on the way. There is no public download yet; the link will appear on this page.
+
+**How do I delete my account and data?** Delete it from the account screen in the app. The steps are here: Account and data deletion
+
+## Ana sayfa soruları ve cevapları (Türkçe)
+
+**Müzik çalmak için hesap gerekir mi?** Hayır. Çalma, kütüphane ve ücretsiz skinler giriş istemez, çevrimdışı çalışır. Giriş yalnızca skin veya Premium satın alırken gerekir.
+
+**Müziğim sunucuya yükleniyor mu?** Hayır. Soniform müziğini, kütüphaneni, çalma listelerini veya dosya yollarını sunucularına göndermez.
+
+**Soniform ücretsiz mi?** Evet. Müzik çalmak, kütüphane ve ücretsiz skinler ücretsizdir, hesap gerektirmez. Yalnızca premium bir skin veya Soniform Premium almayı seçerseniz ödeme yaparsınız.
+
+**Soniform çevrimdışı çalışır mı?** Evet. Çalma, çalma listeleri, şarkının yanına kaydedilen sözler ve ücretsiz skinler bağlantı olmadan çalışır. İnternet yalnızca radyo ve mağaza sayfaları için gerekir.
+
+**Hangi ses dosyalarını çalabilirim?** Soniform telefonunuzdaki müziği çalar; MP3, FLAC, M4A ve Ogg dosyalarını oynatır, etiketlerini ve kapak resimlerini okur.
+
+**Premium'u iptal edersem skinlerime ne olur?** Tek tek satın aldığın skinler sende kalır. Yalnızca Premium ile açılanlar abonelik bitince yeniden kilitlenir. Ücretsiz skinler her zaman çalışır.
+
+**Satın aldıklarımı yeni cihazda geri yükleyebilir miyim?** Evet. Aynı Google hesabıyla uygulamadaki geri yükleme seçeneğini kullan.
+
+**Hangi platformlar destekleniyor?** Önce Google Play üzerinden Android geliyor. iOS için henüz bir duyuru yok.
+
+**Windows sürümü var mı?** Hazırlanıyor. Henüz herkese açık bir indirme yok, bağlantı bu sayfaya eklenecek.
+
+**Hesabımı ve verilerimi nasıl silerim?** Uygulamadaki hesap ekranından silebilirsin. Adımlar burada: Hesap ve veri silme
+
+## Legal
+
+- [Privacy policy](https://soniform.com.tr/privacy/): how Soniform handles information, on-device data, sign-in, purchases and retention.
+- [Account and data deletion](https://soniform.com.tr/account-deletion/): how to delete the account and download a copy of the data.
+
+Contact: bahattin.ercan.job@gmail.com. Last updated: 24 December 2026.

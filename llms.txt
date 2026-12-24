@@ -1,0 +1,28 @@
+# Soniform
+
+> Soniform is an ad-free, offline Android music player with 80 hand-built skins in 15 collections. Each skin replaces the whole interface (player, library, playlists and mini player). Playing music is free and needs no account; the app has no ads and no analytics or crash-reporting SDKs.
+
+## Key facts
+
+- What it is: a music player for Android (Google Play release coming soon) that plays the audio files already on the phone. A Windows version is in development with no public download yet; there is no iOS announcement.
+- Price: free to play. 7 skins are free (the six originals and the Six Lights group skin); 73 premium skins are bought one at a time or through the Soniform Premium subscription. Google Play handles payment and prices.
+- Account: optional. Google sign-in is needed only to buy skins or Premium; playback, the library and the free skins work offline without an account.
+- Features: library search by title, artist and album; playlists, favourites and smart lists; a 5-band equalizer on Android with 17 presets and saved presets; internet radio search and favourite stations (HTTPS streams); lyrics from a .lrc or .txt file saved next to the song; sleep timer; playback speed from 0.75x to 2x; strip and card home screen widgets for most skins; nine languages including English and Turkish.
+- Privacy: music, playlists, favourites and settings stay on the device. Soniform does not upload music, library or file paths, shows no ads and bundles no analytics SDKs.
+- Maker: Ercan Labs. Contact: bahattin.ercan.job@gmail.com.
+
+## Pages
+
+- [Home (English)](https://soniform.com.tr/): overview, the 80-skin preview and questions
+- [Ana sayfa (Türkçe)](https://soniform.com.tr/tr/): Türkçe genel bakış, 80 skin önizlemesi ve sorular
+- [All 80 skins](https://soniform.com.tr/skins/): every skin by collection, with tier and tagline
+- [Bütün skinler](https://soniform.com.tr/tr/skinler/): koleksiyonlara göre bütün skinler, ücretsiz ya da premium
+- [Features](https://soniform.com.tr/features/) · [Özellikler](https://soniform.com.tr/tr/ozellikler/): what the player does under the skins
+- [Ad-free music player](https://soniform.com.tr/features/ad-free-music-player/) · [Reklamsız müzik çalar](https://soniform.com.tr/tr/ozellikler/reklamsiz-muzik-calar/)
+- [Offline music player](https://soniform.com.tr/features/offline-music-player/) · [Çevrimdışı müzik çalar](https://soniform.com.tr/tr/ozellikler/cevrimdisi-muzik-calar/)
+- [Music player with equalizer](https://soniform.com.tr/features/music-player-with-equalizer/) · [Ekolayzerli müzik çalar](https://soniform.com.tr/tr/ozellikler/ekolayzerli-muzik-calar/)
+- [Privacy policy](https://soniform.com.tr/privacy/) · [Account and data deletion](https://soniform.com.tr/account-deletion/)
+
+## Optional
+
+- [Full fact sheet](https://soniform.com.tr/llms-full.txt): every skin by collection, the landing questions and answers in English and Turkish

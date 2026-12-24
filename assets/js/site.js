@@ -54,18 +54,24 @@ function applyLang() {
 const queue = [...document.querySelectorAll('.queue button')];
 
 function setupLang(onChange) {
-  // The landing page resolves its language in <head>; the legal pages do it here.
-  if (!queue.length) {
+  // Generated and landing pages carry one static language per URL; only the legal pages hold both
+  // languages inline and pick one here (from ?lang=, the saved choice or the browser).
+  const toggleButtons = document.querySelectorAll('.lang button');
+  if (toggleButtons.length) {
     const wanted = new URLSearchParams(location.search).get('lang') ?? readSaved('lang');
     root.lang = wanted === 'en' || wanted === 'tr' ? wanted : /^tr/i.test(navigator.language) ? 'tr' : 'en';
   }
-  for (const button of document.querySelectorAll('.lang button')) {
+  for (const button of toggleButtons) {
     button.addEventListener('click', () => {
       root.lang = button.dataset.lang;
       save('lang', root.lang);
       applyLang();
       onChange();
     });
+  }
+  // Language links navigate to the other language's URL; remember the choice for the legal pages.
+  for (const link of document.querySelectorAll('.lang a[data-lang]')) {
+    link.addEventListener('click', () => save('lang', link.dataset.lang));
   }
   applyLang();
 }
@@ -87,11 +93,11 @@ function showSkin() {
   document.getElementById('deck-name').textContent = name;
   document.getElementById('deck-tagline').textContent = current.dataset.tagline;
   document.getElementById('deck-count').textContent = `0${index + 1} / 0${queue.length}`;
-  document.getElementById('deck-cover').src = `assets/img/art/${id}-cover.webp`;
+  document.getElementById('deck-cover').src = `/assets/img/art/${id}-cover.webp`;
   document.querySelector('meta[name="theme-color"]').content = SITE_SKINS[id];
   for (const img of document.querySelectorAll('[data-screen]')) {
     const screen = img.dataset.screen;
-    img.src = `assets/img/screens/${id}${screen === 'player' ? '' : `-${screen}`}.webp`;
+    img.src = `/assets/img/screens/${id}${screen === 'player' ? '' : `-${screen}`}.webp`;
     img.alt = tr() ? `${name} ${SCREEN_NAMES[screen][1]} ekranı` : `${name} ${SCREEN_NAMES[screen][0]} screen`;
   }
   for (const button of document.querySelectorAll('[data-wear]')) {

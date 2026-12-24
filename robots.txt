@@ -1,3 +1,34 @@
+# Soniform (soniform.com.tr) crawler policy, reviewed 24 December 2026.
+# Search engines and AI answer engines may crawl, quote and link to this site.
+# Crawlers that only collect data for model training are not allowed.
+
 User-agent: *
 Allow: /
+
+# Search engines and AI answer engines
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: DuckAssistBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# Training-only crawlers
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: cohere-ai
+User-agent: AI2Bot
+User-agent: AI2Bot-Dolma
+Disallow: /
+
 Sitemap: https://soniform.com.tr/sitemap.xml

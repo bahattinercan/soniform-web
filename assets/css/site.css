@@ -60,8 +60,8 @@ button { cursor: pointer; }
 .site-nav a:hover { text-decoration-color: var(--accent); }
 .lang { display: flex; }
 .brand + .lang { margin-left: auto; }
-.lang button { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; font-family: var(--font-label); font-size: calc(.9rem * var(--label-scale, 1)); }
-.lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-radius: var(--radius); }
+.lang button, .lang a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font-family: var(--font-label); font-size: calc(.9rem * var(--label-scale, 1)); text-decoration: none; }
+.lang button[aria-pressed="true"], .lang a[aria-current="true"] { background: var(--ink); color: var(--bg); border-radius: var(--radius); }
 
 /* Buttons */
 .btn, .controls button, .chips button, .wear { border: var(--border); border-radius: var(--radius); background: var(--panel); min-height: 44px; }
@@ -119,7 +119,7 @@ section[id] { padding: clamp(3rem, 6vw, 5.5rem) 0; border-top: var(--line); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr)); gap: 1.75rem 1rem; }
 .card { display: flex; flex-direction: column; align-items: start; }
 .card img { width: 100%; aspect-ratio: 390 / 640; object-fit: cover; object-position: top; border: var(--shot-border); border-radius: var(--shot-radius); margin-bottom: .5rem; }
-.card h4 { order: 2; font: 700 1.05em/1.2 var(--font-body); }
+.card h4, .card h3 { order: 2; font: 700 1.05em/1.2 var(--font-body); }
 .card .access { order: 1; font-family: var(--font-label); font-size: calc(.75rem * var(--label-scale, 1)); line-height: 1.7; }
 .card[data-access="free"] .access { padding: 0 .4em; background: var(--accent); color: var(--on-accent); }
 .card .tagline { order: 3; color: var(--muted); font-size: .92em; line-height: 1.3; }
@@ -157,11 +157,45 @@ kbd { font: .85rem/1.4 var(--font-label); padding: .15rem .5rem; border: var(--b
 .faq summary::marker { color: var(--accent); }
 .faq details p { max-width: 40em; padding-bottom: 1.1rem; }
 
+/* Inner pages: catalogue and feature pages share one shell */
+.page-head { padding: clamp(1.5rem, 4vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2.5rem); }
+.page-head h1 { max-width: 20em; font-size: calc(clamp(2rem, 1.2rem + 3.2vw, 3.6rem) * var(--display-scale, 1)); }
+.page-head .lead { max-width: 42em; margin-top: 1rem; }
+.crumbs { margin-bottom: .75rem; font-family: var(--font-label); font-size: calc(.85rem * var(--label-scale, 1)); }
+.crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; }
+.crumbs li + li::before { content: "/"; margin-right: .5rem; color: var(--muted); }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+.page-section { padding: clamp(2rem, 4.5vw, 3.5rem) 0; border-top: var(--line); }
+.page-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.prose { max-width: 46rem; }
+.prose h2 { margin: 2.2rem 0 .75rem; font-size: calc(clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem) * var(--display-scale, 1)); }
+.prose > :first-child + h2 { margin-top: 0; }
+.prose h3 { margin: 1.5rem 0 .5rem; }
+.prose p, .prose ul, .prose ol { margin-block: .8rem; }
+.prose ul { list-style: square; padding-left: 1.25rem; }
+.prose ol { list-style: decimal; padding-left: 1.35rem; }
+.prose li { margin-bottom: .4rem; }
+.prose li::marker { color: var(--accent); }
+.prose a { overflow-wrap: anywhere; }
+.band-head h2 { font-size: 1.3em; line-height: 1.2; }
+.band-head .band-count { display: block; margin-top: .35rem; color: var(--muted); font-family: var(--font-label); font-size: calc(.78rem * var(--label-scale, 1)); }
+.card a.skin-ref { order: 4; display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; font-size: .92em; }
+.more { margin-top: 1.25rem; font-family: var(--font-label); font-size: calc(.9rem * var(--label-scale, 1)); }
+.more a { display: inline-flex; align-items: center; min-height: 44px; }
+.related { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.related > li { display: grid; }
+.related a { display: grid; gap: .3rem; align-content: start; min-height: 44px; padding: 1rem 1.2rem; background: var(--panel); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); text-decoration: none; }
+.related a:hover { filter: brightness(1.06); }
+.related strong { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case, none); font-size: calc(1.2rem * var(--display-scale, 1)); line-height: 1.15; }
+.related span { color: var(--muted); font-size: .95em; line-height: 1.35; }
+
 /* Footer */
 .site-footer { border-top: var(--line); padding: 1.5rem 0; }
-.site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 2rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .75rem 2rem; }
 .site-footer ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; min-width: 0; }
 .site-footer a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+.site-footer .updated { margin-top: .2rem; color: var(--muted); font-family: var(--font-label); font-size: calc(.8rem * var(--label-scale, 1)); }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 0 2.5rem; }
 
 /* Legal pages */
 .legal { max-width: 46rem; padding-block: clamp(2rem, 5vw, 4rem); }
@@ -201,7 +235,7 @@ html[lang="tr"] .legal > [lang="en"], html[lang="en"] .legal > [lang="tr"] { dis
   .site-nav ul { justify-content: space-between; gap: .5rem; }
   html { scroll-padding-top: 7.5rem; }
   .band { grid-template-columns: minmax(0, 1fr); }
-  .desktop-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); }
+  .desktop-grid, .faq-grid, .page-grid { grid-template-columns: minmax(0, 1fr); }
   .prices li { grid-template-columns: 6.5rem minmax(0, 1fr); gap: .25rem 1rem; }
   .prices b { font-size: calc(1.5rem * var(--display-scale, 1)); }
   .prices p { grid-column: 2; }

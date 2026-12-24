@@ -145,7 +145,7 @@ def render_cards(catalogue: list[dict]) -> str:
                 wear = f'<button type="button" class="wear" data-wear="{skin["id"]}" data-tr="Bu sayfada dene">Try it on this page</button>'
             out.append(
                 f'    <li class="card" data-access="{access}">'
-                f'<img src="assets/img/screens/{skin["id"]}.webp" alt="{label} player screen" data-tr-alt="{label} çalar ekranı" width="390" height="844" loading="lazy" decoding="async">'
+                f'<img src="/assets/img/screens/{skin["id"]}.webp" alt="{label} player screen" data-tr-alt="{label} çalar ekranı" width="390" height="844" loading="lazy" decoding="async">'
                 f'<h4 lang="en">{label}</h4><p class="tagline" lang="en">{tagline}</p>'
                 f'<p class="access" data-tr="{tag_tr}">{tag}</p>{wear}</li>'
             )

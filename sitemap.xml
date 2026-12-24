@@ -1,15 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://soniform.com.tr/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soniform.com.tr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://soniform.com.tr/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soniform.com.tr/"/>
+  </url>
+  <url>
+    <loc>https://soniform.com.tr/tr/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soniform.com.tr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://soniform.com.tr/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soniform.com.tr/"/>
+  </url>
+  <url>
+    <loc>https://soniform.com.tr/skins/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soniform.com.tr/skins/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://soniform.com.tr/tr/skinler/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soniform.com.tr/skins/"/>
+  </url>
+  <url>
+    <loc>https://soniform.com.tr/tr/skinler/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soniform.com.tr/skins/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://soniform.com.tr/tr/skinler/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soniform.com.tr/skins/"/>
+  </url>
+  <url>
+    <loc>https://soniform.com.tr/features/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soniform.com.tr/features/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://soniform.com.tr/tr/ozellikler/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soniform.com.tr/features/"/>
+  </url>
+  <url>
+    <loc>https://soniform.com.tr/tr/ozellikler/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soniform.com.tr/features/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://soniform.com.tr/tr/ozellikler/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soniform.com.tr/features/"/>
+  </url>
+  <url>
+    <loc>https://soniform.com.tr/features/ad-free-music-player/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soniform.com.tr/features/ad-free-music-player/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://soniform.com.tr/tr/ozellikler/reklamsiz-muzik-calar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soniform.com.tr/features/ad-free-music-player/"/>
+  </url>
+  <url>
+    <loc>https://soniform.com.tr/tr/ozellikler/reklamsiz-muzik-calar/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soniform.com.tr/features/ad-free-music-player/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://soniform.com.tr/tr/ozellikler/reklamsiz-muzik-calar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soniform.com.tr/features/ad-free-music-player/"/>
+  </url>
+  <url>
+    <loc>https://soniform.com.tr/features/offline-music-player/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soniform.com.tr/features/offline-music-player/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://soniform.com.tr/tr/ozellikler/cevrimdisi-muzik-calar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soniform.com.tr/features/offline-music-player/"/>
+  </url>
+  <url>
+    <loc>https://soniform.com.tr/tr/ozellikler/cevrimdisi-muzik-calar/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soniform.com.tr/features/offline-music-player/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://soniform.com.tr/tr/ozellikler/cevrimdisi-muzik-calar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soniform.com.tr/features/offline-music-player/"/>
+  </url>
+  <url>
+    <loc>https://soniform.com.tr/features/music-player-with-equalizer/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soniform.com.tr/features/music-player-with-equalizer/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://soniform.com.tr/tr/ozellikler/ekolayzerli-muzik-calar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soniform.com.tr/features/music-player-with-equalizer/"/>
+  </url>
+  <url>
+    <loc>https://soniform.com.tr/tr/ozellikler/ekolayzerli-muzik-calar/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soniform.com.tr/features/music-player-with-equalizer/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://soniform.com.tr/tr/ozellikler/ekolayzerli-muzik-calar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soniform.com.tr/features/music-player-with-equalizer/"/>
   </url>
   <url>
     <loc>https://soniform.com.tr/privacy/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://soniform.com.tr/account-deletion/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
 </urlset>
