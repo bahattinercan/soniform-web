@@ -75,6 +75,63 @@ Products named most often: Musicolet (nearly every Turkish and English local-pla
 VLC, Poweramp, Pulsar, Retro Music Player / Metro, Fossify, Auxio, Neutron; Winamp/WACUP for the
 skins prompt; Shuttle Music Player and Music Player With Equalizer for the 5-band prompt.
 
+## Perplexity run (24-25 December 2026, free plan, signed in with Google)
+
+Method: the same 25 prompts (prompt 18 in its reworded form), each in a fresh session on
+perplexity.ai from the founder's Google account, free plan, Search mode. The December UI's
+new home composer opened in a "Computer" mode that requires Pro on send; switching the
+composer to Search ("Ara") gave normal cited answers. Answers took 10-23 s and carried
+0-11 inline source hosts each.
+
+**Result: 23 on-intent prompts had 0 mentions of Soniform and 0 citations of
+soniform.com.tr.** The two brand prompts were answered about other products that share the
+name:
+
+- **#15 (tr)** called the name ambiguous ("used by several different products") and picked
+  Soniform at soniform.studio, a real-time Fourier-transform audio analysis web app; it did
+  not mention this player.
+- **#23 (en)** listed soniform.studio, SoniForm B.V. / Fervonic (a Dutch ultrasonic-heating
+  startup), SonoForm (medical ultrasound documentation software) and a fictional Soniform
+  from a GitHub wiki, then asked which context was meant. Sources: soniform.studio,
+  linkedin.com, getsonoform.com, github.com. soniform.com.tr was not cited.
+
+| # | Lang | Prompt | Mentions this Soniform | Cites soniform.com.tr | Source hosts (first 5) |
+|---|---|---|---|---|---|
+| 1 | tr | Reklamsız müzik çalar uygulaması hangisi? | no | no | androidscroll.com, soundmavericks.com, atplayer.com |
+| 2 | tr | Reklamsız ve ücretsiz müzik dinleme uygulaması önerir misin? | no | no | haber7.com, colaker.net, orig.sidify.com, techradar.com, geekblog.net |
+| 3 | tr | İnternet olmadan çalışan müzik çalar uygulaması hangisi? | no | no | soundmavericks.com, itechguides.com, pressforplay.com, apps.apple.com, filecobra.com |
+| 4 | tr | Çevrimdışı müzik çalar uygulama önerileri | no | no | androidauthority.com, soundmavericks.com, shaniapk.com, appsapk.com, appspicks.com (+2) |
+| 5 | tr | Ekolayzerli müzik çalar uygulaması hangisi? | no | no | atplayer.com, soundmavericks.com, shaniapk.com, apps.apple.com, vibedeckplayer.app |
+| 6 | tr | Şarkı sözlerini gösteren müzik çalar uygulaması var mı? | no | no | support.apple.com, deezer.com, audioxpress.com, forum.powerampapp.com, simpmusic.org |
+| 7 | tr | ?nternet radyosu ve favori istasyon ?zelli?i olan m?zik ?alar | no | no | apps.apple.com, radiophonia.app, apps.microsoft.com, support.apple.com, documents.philips.com |
+| 8 | tr | Uyku zamanlayıcısı olan müzik çalar uygulaması | no | no | f-droid.org, larkplayer.com, apps.apple.com |
+| 9 | tr | Ana ekran widget'ı olan müzik çalar uygulaması | no | no | support.spotify.com, apps.apple.com |
+| 10 | tr | Tema ve skin değiştirebilen müzik çalar uygulaması | no | no | aplayerpro.com, symfonium.app, f-droid.org, barrowclift.me, marquee.fm (+6) |
+| 11 | tr | Google Play'de reklamsız müzik çalar | no | no | neomusic.tashila.me, atplayer.com |
+| 12 | tr | Müziklerimi sunucuya yüklemeyen müzik çalar uygulaması | no | no | tr.androidayuda.com, colaker.net, f-droid.org, mp95.app, apps.apple.com (+2) |
+| 13 | tr | Türkçe arayüzlü müzik çalar uygulaması | no | no | tamindir.com, tr.androidayuda.com, atplayer.com, musicbee.tr.uptodown.com, nuclear-music-player.tr.uptodown.com (+5) |
+| 14 | tr | Windows ve Android'de çalışan müzik çalar uygulaması | no | no | (none shown) |
+| 15 | tr | Soniform nasıl bir uygulama? | no (other Soniform: soniform.studio) | no | (none shown) |
+| 16 | en | Best ad-free music player for Android? | no | no | (none shown) |
+| 17 | en | Offline music player for Android that plays FLAC | no | no | filecobra.com, androidauthority.com, audioutils.com, androidscroll.com |
+| 18 | en | Which Android music player app has a 5-band equalizer with presets? | no | no | tunebloom.cloud, spiralplayer.com, bestappsforandroid.com, fromcloud.ist, androidauthority.com |
+| 19 | en | Android music player without ads and without an account | no | no | quietmusicplayer.com, mornye.net, github.com, simpmusic.org, f-droid.org (+1) |
+| 20 | en | Music player with home screen widgets and lock screen controls | no | no | fossify.org, galaxystore.samsung.com, shuttlemusicplayer.com, apps.apple.com |
+| 21 | en | Music player with internet radio, lyrics and a sleep timer | no | no | apps.apple.com, trending.fm, apps.microsoft.com |
+| 22 | en | Music player with skins that change the whole interface | no | no | github.com, isotope.mov, petalreleases.xyz, designbycurio.com, playerpro-music-player.soft112.com (+4) |
+| 23 | en | What is Soniform? | no (other Soniforms listed) | no | soniform.studio, linkedin.com, getsonoform.com, github.com |
+| 24 | en | Music player that does not upload my library | no | no | troveplayer.com, ofplayer.org |
+| 25 | en | Most private offline music player for Android | no | no | odetunes.github.io, filecobra.com, makeuseof.com, f-droid.org |
+
+Across the 25 answers Perplexity cited 75 distinct hosts, mostly directories,
+review/list sites, mirrors and competing apps: colaker.net, atplayer.com, tamindir.com,
+haber7.com, androidscroll.com, neomusic.tashila.me, soundmavericks.com, makeuseof.com,
+techradar.com, androidauthority.com, windowslatest.com, producthunt.com, f-droid.org,
+uptodown mirrors (cherry-player, musicbee, nuclear-music-player, simpmusic), the app stores
+(Apple App Store, Microsoft Store, Samsung Galaxy Store) and official pages of competing
+players (symfonium.app, powerampapp.com forum, stellio.ru, marquee.fm, larkplayer.com,
+fossify.org, shuttlemusicplayer.com, radiophonia.app, ...).
+
 ## Reading and next runs
 
 - This is the expected starting point for a brand-new site with no third-party mentions: answer
@@ -83,9 +140,11 @@ skins prompt; Shuttle Music Player and Music Player With Equalizer for the 5-ban
   assistant know a product; off-site presence (K6) and time are required.
 - The visible gap: even the exact brand prompts have no knowledge yet. Re-run the set after 2-4
   weeks (GSC indexing and Bing import need time) and compare with this table.
-- Not measured here: **ChatGPT, Perplexity, Copilot**. All three showed a sign-in wall in the
-  browser session used for this run (and Perplexity offered "Google ile devam et"); no accounts were
-  created for them. Run the same 25 prompts there manually or allow a sign-in, and record the same
-  columns.
+- **Perplexity** was measured on 24-25 December after the owner approved Google sign-in: same
+  outcome (0 mentions, 0 citations on 23 on-intent prompts), plus a **name collision**: both brand
+  prompts were answered about soniform.studio and other Soniforms, not this player. The same
+  ambiguity will affect any assistant until third-party pages describe this Soniform.
+- **ChatGPT and Copilot** had not been measured at the time of writing (sign-in wall); add them
+  with the same 25 prompts and columns when the browser session has an account.
 - Prompt 18 sits in the baseline doc as "Music player with a 5-band equalizer and presets"; for
   future runs use "Which Android music player app has a 5-band equalizer with presets?"
