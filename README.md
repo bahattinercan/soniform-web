@@ -88,7 +88,7 @@ docs/seo/                   baseline, keyword notes, results
 - [ ] Optionally state the server-log retention period on the privacy page.
 - [x] Canonical URLs, generated `sitemap.xml` (14 URLs with alternates), the sitemap line in `robots.txt` and `CNAME` are set for <https://soniform.com.tr/>.
 - [ ] Add the Google Play link once the listing is live (footer, landing CTA, `installUrl`/`sameAs` in `tools/build_pages.py`).
-- [ ] Add the Search Console and Bing Webmaster Tools verification meta tags to the head of `index.html` and submit the sitemap (see `docs/seo/results-2026-12-24.md`).
+- [x] Search Console property `https://soniform.com.tr/` verified (the `google-site-verification` meta tag stays in the head of `index.html`) and `sitemap.xml` submitted (14 pages); Bing Webmaster Tools imported from Search Console (see `docs/seo/results-2026-12-24.md`).
 
 See [`AGENTS.md`](AGENTS.md) for contributor conventions and [`docs/seo/`](docs/seo/README.md) for the search and AI visibility notes.
 
@@ -170,6 +170,6 @@ docs/seo/                   başlangıç ölçümü, anahtar kelime notları, so
 - [ ] İsterseniz sunucu günlüklerinin saklama süresini gizlilik sayfasına yazın.
 - [x] Canonical URL'ler, üretilen `sitemap.xml` (alternatifleriyle 14 URL), `robots.txt` sitemap satırı ve `CNAME` <https://soniform.com.tr/> için ayarlandı.
 - [ ] Liste yayında olunca Google Play bağlantısını ekleyin (alt bilgi, tanıtım düğmesi, `tools/build_pages.py` içinde `installUrl`/`sameAs`).
-- [ ] Search Console ve Bing Webmaster Tools doğrulama meta etiketlerini `index.html` başına ekleyip site haritasını gönderin (bkz. `docs/seo/results-2026-12-24.md`).
+- [x] Search Console `https://soniform.com.tr/` mülkü doğrulandı (`google-site-verification` meta etiketi `index.html` başında kalmalı) ve `sitemap.xml` gönderildi (14 sayfa); Bing Webmaster Tools, Search Console'dan içe aktarıldı (bkz. `docs/seo/results-2026-12-24.md`).
 
 Katkı kuralları için [`AGENTS.md`](AGENTS.md), arama ve yapay zekâ görünürlüğü notları için [`docs/seo/`](docs/seo/README.md) dosyasına bakın.

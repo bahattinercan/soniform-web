@@ -66,3 +66,12 @@ it is cheap to keep in sync, so `build_pages.py` regenerates it.
 - No build step or npm dependency; everything is Python standard library.
 - No per-skin pages and no blog; GSC impressions will decide whether a cluster deserves a page.
 - No invented ratings, review counts or prices in structured data.
+
+## Search Console and Bing
+
+The URL-prefix property `https://soniform.com.tr/` is verified through the `google-site-verification`
+meta tag in the head of `index.html`; keep that tag and run `build_pages.py` after any head edit so
+`tr/index.html` carries it too. `sitemap.xml` is submitted and `/` and `/tr/` were sent for indexing
+(24 December 2026). Bing Webmaster Tools was imported from Search Console. Steps, statuses and the
+AI visibility measurement live in [`results-2026-12-24.md`](results-2026-12-24.md) and
+[`ai-visibility-2026-12-24.md`](ai-visibility-2026-12-24.md).
