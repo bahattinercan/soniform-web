@@ -29,6 +29,7 @@ The site is published at <https://soniform.com.tr/> on GitHub Pages.
 | `/features/ad-free-music-player/`, `/tr/ozellikler/reklamsiz-muzik-calar/` | Ad-free feature page |
 | `/features/offline-music-player/`, `/tr/ozellikler/cevrimdisi-muzik-calar/` | Offline playback feature page |
 | `/features/music-player-with-equalizer/`, `/tr/ozellikler/ekolayzerli-muzik-calar/` | 5-band equalizer feature page |
+| `/about/`, `/tr/hakkinda/` | About: maker (Ercan Labs / Bahattin Ercan), why 80 skins, funding, how the site works, status and contact |
 | `/privacy/` | Privacy policy, both languages inline (required for the Google Play listing) |
 | `/account-deletion/` | Account deletion and data export steps, both languages inline |
 | `/404.html` | Bilingual not-found page, `noindex` |
@@ -53,7 +54,7 @@ python -m http.server 4200
 
 ```
 index.html                  English landing (Turkish beside it in data-tr attributes)
-tr/, skins/, features/      generated pages (tools/build_pages.py); do not edit by hand
+tr/, skins/, features/      generated pages (tools/build_pages.py); about/ and tr/hakkinda/ too; do not edit by hand
 privacy/index.html          privacy policy, both languages inline
 account-deletion/           account and data deletion, both languages inline
 404.html                    generated not-found page
@@ -86,7 +87,7 @@ docs/seo/                   baseline, keyword notes, results
 - [ ] Re-check the privacy policy against the release build and the Play Data safety form (including the record-audio permission) before submission.
 - [x] The deletion page and the privacy rights list describe the in-app Download my data action (`GET /v1/me/export`) and the automatic Google re-authentication on delete. Re-check both when the account screen or `/v1/me/*` routes change.
 - [ ] Optionally state the server-log retention period on the privacy page.
-- [x] Canonical URLs, generated `sitemap.xml` (14 URLs with alternates), the sitemap line in `robots.txt` and `CNAME` are set for <https://soniform.com.tr/>.
+- [x] Canonical URLs, generated `sitemap.xml` (16 URLs with alternates), the sitemap line in `robots.txt` and `CNAME` are set for <https://soniform.com.tr/>.
 - [ ] Add the Google Play link once the listing is live (footer, landing CTA, `installUrl`/`sameAs` in `tools/build_pages.py`).
 - [x] Search Console property `https://soniform.com.tr/` verified (the `google-site-verification` meta tag stays in the head of `index.html`) and `sitemap.xml` submitted (14 pages); Bing Webmaster Tools imported from Search Console (see `docs/seo/results-2026-12-24.md`).
 
@@ -111,6 +112,7 @@ Site <https://soniform.com.tr/> adresinde GitHub Pages üzerinde yayınlanır.
 | `/features/ad-free-music-player/`, `/tr/ozellikler/reklamsiz-muzik-calar/` | Reklamsız çalar sayfası |
 | `/features/offline-music-player/`, `/tr/ozellikler/cevrimdisi-muzik-calar/` | Çevrimdışı çalma sayfası |
 | `/features/music-player-with-equalizer/`, `/tr/ozellikler/ekolayzerli-muzik-calar/` | 5 bantlı ekolayzer sayfası |
+| `/about/`, `/tr/hakkinda/` | Hakkında: yapan (Ercan Labs / Bahattin Ercan), neden 80 skin, gelir modeli, site nasıl çalışıyor, durum ve iletişim |
 | `/privacy/` | Gizlilik politikası, iki dil de sayfada (Google Play kaydı için gerekli) |
 | `/account-deletion/` | Hesap silme ve veri dışa aktarma adımları, iki dil de sayfada |
 | `/404.html` | İki dilli sayfa bulunamadı sayfası, `noindex` |
@@ -135,7 +137,7 @@ python -m http.server 4200
 
 ```
 index.html                  İngilizce tanıtım sayfası (Türkçesi data-tr özniteliklerinde)
-tr/, skins/, features/      üretilen sayfalar (tools/build_pages.py); elle düzenlenmez
+tr/, skins/, features/      üretilen sayfalar (tools/build_pages.py); about/ ve tr/hakkinda/ dahil; elle düzenlenmez
 privacy/index.html          gizlilik politikası, iki dil de sayfada
 account-deletion/           hesap ve veri silme, iki dil de sayfada
 404.html                    üretilen bulunamadı sayfası
@@ -168,7 +170,7 @@ docs/seo/                   başlangıç ölçümü, anahtar kelime notları, so
 - [ ] Göndermeden önce gizlilik politikasını yayın sürümü ve Play Data safety formuyla (ses kaydı izni dahil) karşılaştırın.
 - [x] Silme sayfası ve gizlilik sayfasındaki haklar listesi, uygulama içi Verilerimi indir eylemini (`GET /v1/me/export`) ve silmede otomatik Google yeniden girişini anlatır. Hesap ekranı veya `/v1/me/*` yolları değişince ikisini de yeniden kontrol edin.
 - [ ] İsterseniz sunucu günlüklerinin saklama süresini gizlilik sayfasına yazın.
-- [x] Canonical URL'ler, üretilen `sitemap.xml` (alternatifleriyle 14 URL), `robots.txt` sitemap satırı ve `CNAME` <https://soniform.com.tr/> için ayarlandı.
+- [x] Canonical URL'ler, üretilen `sitemap.xml` (alternatifleriyle 16 URL), `robots.txt` sitemap satırı ve `CNAME` <https://soniform.com.tr/> için ayarlandı.
 - [ ] Liste yayında olunca Google Play bağlantısını ekleyin (alt bilgi, tanıtım düğmesi, `tools/build_pages.py` içinde `installUrl`/`sameAs`).
 - [x] Search Console `https://soniform.com.tr/` mülkü doğrulandı (`google-site-verification` meta etiketi `index.html` başında kalmalı) ve `sitemap.xml` gönderildi (14 sayfa); Bing Webmaster Tools, Search Console'dan içe aktarıldı (bkz. `docs/seo/results-2026-12-24.md`).
 

@@ -9,6 +9,7 @@ Copilot, AI Overviews). Scope: the public site in this repository only (decision
 | [`keywords.md`](keywords.md) | Keyword clusters (Turkish and English), the evidence behind each and the page that targets it |
 | [`results-2026-12-24.md`](results-2026-12-24.md) | What changed, how it was verified, what still needs a human (Search Console, Bing, post-deploy audit) |
 | [`ai-visibility-2026-12-24.md`](ai-visibility-2026-12-24.md) | First Gemini run of the 25-prompt AI visibility set: 0 mentions, 0 citations; method, table and limits |
+| [`../marketing/off-site-prep-2026-12.md`](../marketing/off-site-prep-2026-12.md) | Off-site prep pack (drafts, directory and sameAs checklist, three-week plan, Turkish post drafts; owner publishes) |
 
 ## Locked decisions (owner, 24 December 2026)
 
